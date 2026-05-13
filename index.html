@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rutinas Mosset">
+<meta name="theme-color" content="#0f0f0f">
+<title>Rutinas Mosset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0f;
+  --bg2: #181818;
+  --bg3: #222222;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f0f0f0;
+  --text2: #999;
+  --text3: #666;
+  --push: #7F77DD;
+  --push-bg: rgba(127,119,221,0.12);
+  --pull: #1D9E75;
+  --pull-bg: rgba(29,158,117,0.12);
+  --legs: #BA7517;
+  --legs-bg: rgba(186,117,23,0.12);
+  --core: #D85A30;
+  --core-bg: rgba(216,90,48,0.12);
+  --accent: #f0f0f0;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Header */
+.app-header {
+  padding: 56px 20px 20px;
+  border-bottom: 0.5px solid var(--border);
+}
+.app-header h1 {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+}
+.app-header p {
+  font-size: 13px;
+  color: var(--text3);
+  margin-top: 4px;
+}
+
+/* Home screen */
+#home { padding: 16px 16px 32px; }
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  text-transform: uppercase;
+  padding: 0 4px;
+  margin-bottom: 10px;
+  margin-top: 20px;
+}
+.cards-list { display: flex; flex-direction: column; gap: 10px; }
+.routine-card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  -webkit-user-select: none;
+}
+.routine-card:active { background: var(--bg3); border-color: var(--border2); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.card-icon {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+}
+.card-dur {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 4px;
+}
+.card-title { font-size: 16px; font-weight: 500; margin-bottom: 3px; }
+.card-sub { font-size: 12px; color: var(--text3); margin-bottom: 10px; }
+.muscle-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.mtag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 400;
+}
+.tag-push { background: var(--push-bg); color: var(--push); }
+.tag-pull { background: var(--pull-bg); color: var(--pull); }
+.tag-legs { background: var(--legs-bg); color: var(--legs); }
+.tag-core { background: var(--core-bg); color: var(--core); }
+.when-box {
+  background: var(--bg3);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.55;
+}
+.when-box strong { color: var(--text); font-weight: 500; }
+.card-chevron { color: var(--text3); font-size: 16px; }
+
+/* Detail screen */
+#detail { display: none; }
+.detail-header {
+  padding: 56px 20px 16px;
+  border-bottom: 0.5px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 12px;
+  font-family: 'DM Sans', sans-serif;
+}
+.back-btn:active { color: var(--text); }
+.detail-title { font-size: 19px; font-weight: 500; letter-spacing: -0.2px; }
+.detail-focus { font-size: 12px; color: var(--text3); margin-top: 3px; }
+.detail-body { padding: 16px 16px 40px; }
+.block-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text3);
+  text-transform: uppercase;
+  margin: 20px 0 10px;
+}
+.block-label:first-child { margin-top: 4px; }
+.ex-item {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 8px;
+}
+.ex-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.ex-left { flex: 1; min-width: 0; }
+.ex-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.3;
+}
+.ex-link-icon {
+  width: 14px; height: 14px;
+  opacity: 0.4;
+  flex-shrink: 0;
+}
+.ex-link:active { opacity: 0.6; }
+.ex-sets {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text3);
+  white-space: nowrap;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+.ex-desc {
+  font-size: 12px;
+  color: var(--text2);
+  margin-top: 6px;
+  line-height: 1.55;
+}
+.ex-tip {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 7px;
+  line-height: 1.5;
+  padding-left: 10px;
+  border-left: 1.5px solid var(--border2);
+}
+
+/* Divider */
+.divider { height: 0.5px; background: var(--border); margin: 4px 0; }
+
+/* Scroll */
+html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<div id="home">
+  <div class="app-header">
+    <h1>Rutinas Mosset</h1>
+    <p>Mancuernas · Peso corporal · 30–35 min</p>
+  </div>
+
+  <div style="padding: 16px 16px 32px;">
+    <div class="section-label">Elige tu rutina</div>
+    <div class="cards-list">
+
+      <div class="routine-card" onclick="openDetail('A')">
+        <div class="card-top">
+          <div class="card-icon" style="background:var(--push-bg);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--push)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7-7 7 7"/></svg>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="card-dur">~35 min</span>
+            <svg class="card-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+        <div class="card-title">Opción A — Push + Pierna</div>
+        <div class="card-sub">Empuje y tren inferior anterior</div>
+        <div class="muscle-tags">
+          <span class="mtag tag-push">Pecho</span>
+          <span class="mtag tag-push">Hombro</span>
+          <span class="mtag tag-push">Trícep</span>
+          <span class="mtag tag-legs">Cuádriceps</span>
+          <span class="mtag tag-legs">Glúteo</span>
+        </div>
+        <div class="when-box"><strong>Ideal cuando:</strong> ayer hiciste espalda o pull. Evita si ayer hiciste hombro o pecho — espera 48h antes de volver a estos músculos.</div>
+      </div>
+
+      <div class="routine-card" onclick="openDetail('B')">
+        <div class="card-top">
+          <div class="card-icon" style="background:var(--pull-bg);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--pull)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7 7 7-7"/></svg>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="card-dur">~35 min</span>
+            <svg class="card-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+        <div class="card-title">Opción B — Pull + Pierna</div>
+        <div class="card-sub">Jalón, core y tren inferior posterior</div>
+        <div class="muscle-tags">
+          <span class="mtag tag-pull">Espalda</span>
+          <span class="mtag tag-pull">Bícep</span>
+          <span class="mtag tag-legs">Femorales</span>
+          <span class="mtag tag-legs">Glúteo</span>
+          <span class="mtag tag-core">Core</span>
+        </div>
+        <div class="when-box"><strong>Ideal cuando:</strong> ayer hiciste pecho o hombro. Perfecta el día después de montar bici — el RDL y el Bulgarian complementan lo que el pedaleo no activa.</div>
+      </div>
+
+      <div class="routine-card" onclick="openDetail('C')">
+        <div class="card-top">
+          <div class="card-icon" style="background:var(--legs-bg);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--legs)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="card-dur">~30 min</span>
+            <svg class="card-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+        <div class="card-title">Opción C — Full Body</div>
+        <div class="card-sub">Circuito completo en poco tiempo</div>
+        <div class="muscle-tags">
+          <span class="mtag tag-push">Pecho</span>
+          <span class="mtag tag-pull">Espalda</span>
+          <span class="mtag tag-legs">Pierna</span>
+          <span class="mtag tag-core">Core</span>
+        </div>
+        <div class="when-box"><strong>Ideal cuando:</strong> solo tienes una sesión en la semana, o llevas más de 3 días sin entrenar y quieres activar todo el cuerpo de una vez.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="detail">
+  <div class="detail-header">
+    <button class="back-btn" onclick="goHome()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      Volver
+    </button>
+    <div id="detail-title" class="detail-title"></div>
+    <div id="detail-focus" class="detail-focus"></div>
+  </div>
+  <div class="detail-body" id="detail-content"></div>
+</div>
+
+<script>
+const R = {
+  A: {
+    title: "Opción A — Push + Pierna",
+    focus: "Pecho · Hombro · Trícep · Cuádriceps · Glúteo",
+    blocks: [
+      { label: "Calentamiento — 4 min", exs: [
+        { name:"Sentadilla con peso corporal", url:"https://www.google.com/search?q=bodyweight+squat+exercise+form&tbm=isch", sets:"2 × 15", desc:"Pies al ancho de hombros, talones en el suelo, rodillas siguen la dirección de los dedos.", tip:"Baja lento 2–3 seg, sube explosivo. Activa cadera y rodilla antes de los ejercicios pesados." },
+        { name:"Rotación de hombros + movilidad torácica", url:"https://www.google.com/search?q=shoulder+circles+thoracic+rotation+warmup&tbm=isch", sets:"1 × 10 c/dir", desc:"Círculos amplios de hombro y rotación del torso con brazos extendidos.", tip:"No es trabajo, es movilidad — hazlo suave y amplio." }
+      ]},
+      { label: "Principal — 28 min", exs: [
+        { name:"Push-up", url:"https://www.google.com/search?q=push+up+correct+form&tbm=isch", sets:"4 × 12–15", desc:"Manos al ancho de hombros, cuerpo recto de cabeza a talones, codos a ~45° del cuerpo (no en T).", tip:"Baja hasta que el pecho casi toque el suelo. Si 15 reps son fáciles, pon los pies en el step." },
+        { name:"Sentadilla Goblet con mancuerna", url:"https://www.google.com/search?q=goblet+squat+dumbbell+form&tbm=isch", sets:"3 × 12", desc:"Mancuerna vertical al pecho, codos apuntando abajo. Baja profundo manteniendo el torso vertical.", tip:"Los talones deben quedarse en el suelo. Si se levantan, abre un poco más los pies." },
+        { name:"Press de hombro con mancuernas", url:"https://www.google.com/search?q=dumbbell+shoulder+press+form&tbm=isch", sets:"3 × 12", desc:"Sentado o de pie, mancuernas a la altura de las orejas, empuja hacia arriba sin arquear la espalda baja.", tip:"No bloquees los codos arriba del todo. Mantén abdomen activado." },
+        { name:"Zancadas alternas con mancuernas", url:"https://www.google.com/search?q=dumbbell+alternating+lunges+form&tbm=isch", sets:"3 × 10 c/lado", desc:"Paso largo al frente, rodilla trasera baja sin tocar el suelo, torso erguido.", tip:"La rodilla delantera no debe sobrepasar la punta del pie. Apoya el pie trasero en el step para más rango." },
+        { name:"Elevaciones laterales", url:"https://www.google.com/search?q=dumbbell+lateral+raise+form&tbm=isch", sets:"3 × 15", desc:"Codos levemente doblados, sube los brazos hasta la horizontal, baja controlado.", tip:"Peso ligero y forma perfecta. Evitar si ayer trabajaste hombro." },
+        { name:"Glute bridge con mancuerna en cadera", url:"https://www.google.com/search?q=dumbbell+glute+bridge+form&tbm=isch", sets:"3 × 15", desc:"Boca arriba, pies apoyados, mancuerna en la cadera. Empuja la cadera hacia el techo y pausa 1 seg arriba.", tip:"Aprieta el glúteo conscientemente arriba. No uses la zona lumbar para empujar." }
+      ]},
+      { label: "Finisher — 3 min", exs: [
+        { name:"Fondos en máquina (dips asistidos)", url:"https://www.google.com/search?q=assisted+dips+machine+form&tbm=isch", sets:"3 × 12", desc:"Codos atrás, no hacia los lados. Baja hasta 90°, sube sin bloquear.", tip:"Entre menos asistencia, más difícil. Progresa bajando la asistencia cada semana." }
+      ]}
+    ]
+  },
+  B: {
+    title: "Opción B — Pull + Pierna",
+    focus: "Espalda · Bícep · Femorales · Glúteo · Core",
+    blocks: [
+      { label: "Calentamiento — 4 min", exs: [
+        { name:"Hip hinge con peso corporal", url:"https://www.google.com/search?q=hip+hinge+bodyweight+form&tbm=isch", sets:"2 × 12", desc:"Pies al ancho de cadera, rodillas levemente dobladas, inclina el torso empujando la cadera atrás.", tip:"La espalda debe quedar plana como una tabla. Activa femorales y prepara el RDL." },
+        { name:"Superman isométrico", url:"https://www.google.com/search?q=superman+hold+exercise+form&tbm=isch", sets:"2 × 8", desc:"Boca abajo, levanta simultáneamente brazos y piernas del suelo y aguanta 2–3 seg.", tip:"Activa la cadena posterior completa. Enfoca en apretar glúteos y omóplatos." }
+      ]},
+      { label: "Principal — 28 min", exs: [
+        { name:"Dominadas asistidas en máquina", url:"https://www.google.com/search?q=assisted+pull+up+machine+form&tbm=isch", sets:"3 × 10", desc:"Agarre prono, manos un poco más anchas que los hombros. Jala los codos hacia abajo y atrás.", tip:"El movimiento parte de los omóplatos, no de los bíceps. Sin máquina asistida, usa jalón al pecho." },
+        { name:"RDL con mancuernas", url:"https://www.google.com/search?q=romanian+deadlift+dumbbell+form&tbm=isch", sets:"3 × 12", desc:"Rodillas levemente dobladas y fijas, baja las mancuernas por las piernas empujando la cadera atrás hasta sentir tensión en femorales.", tip:"Espalda recta es lo más importante. Si la pierdes, estás bajando demasiado. Excelente para complementar la bici." },
+        { name:"Curl de bícep alternado con mancuernas", url:"https://www.google.com/search?q=dumbbell+alternating+bicep+curl+form&tbm=isch", sets:"3 × 12", desc:"Codo fijo al costado, sube la mancuerna girando la muñeca hacia afuera al final del movimiento.", tip:"Sin balancear el torso. Si te balanceas, el peso está muy pesado." },
+        { name:"Bulgarian split squat en step", url:"https://www.google.com/search?q=bulgarian+split+squat+bench+form&tbm=isch", sets:"3 × 8 c/lado", desc:"Pie trasero sobre el step, pie delantero adelantado. Baja lento controlando la rodilla delantera.", tip:"Primera semana hazlo sin peso. Trabaja glúteo y femoral unilateralmente — ideal para ciclistas." },
+        { name:"Remo con mancuerna unilateral", url:"https://www.google.com/search?q=single+arm+dumbbell+row+form&tbm=isch", sets:"3 × 12 c/lado", desc:"Apoyo de una mano en la colchoneta o step, torso paralelo al suelo. Jala el codo hacia el techo.", tip:"El hombro del lado que jala no debe rotar. Rango completo: brazo extendido abajo, codo sobre el torso arriba." }
+      ]},
+      { label: "Core — 3 min", exs: [
+        { name:"Plancha frontal", url:"https://www.google.com/search?q=plank+exercise+correct+form&tbm=isch", sets:"3 × 35 seg", desc:"Cuerpo recto, codos bajo los hombros, glúteos y abdomen activados, cabeza neutra.", tip:"Si los 35 seg son fáciles, levanta una pierna o agrega toque de hombros alternos." },
+        { name:"Plancha lateral", url:"https://www.google.com/search?q=side+plank+exercise+form&tbm=isch", sets:"2 × 30 seg c/lado", desc:"Codo bajo el hombro, cadera elevada formando una línea recta, pies apilados o escalonados.", tip:"La cadera no debe caer. Si no llegas a 30 seg, haz versión con rodilla apoyada." }
+      ]}
+    ]
+  },
+  C: {
+    title: "Opción C — Full Body",
+    focus: "4 rondas · 60 seg descanso entre rondas",
+    blocks: [
+      { label: "Circuito — 4 rondas", exs: [
+        { name:"Push-up", url:"https://www.google.com/search?q=push+up+correct+form&tbm=isch", sets:"× 15", desc:"Manos al ancho de hombros, codos a 45°, cuerpo recto. Pecho casi toca el suelo.", tip:"Si necesitas más carga, pon pies en el step." },
+        { name:"Sentadilla Goblet", url:"https://www.google.com/search?q=goblet+squat+dumbbell+form&tbm=isch", sets:"× 15", desc:"Mancuerna al pecho, profundidad completa, torso vertical.", tip:"Talones en el suelo durante todo el movimiento." },
+        { name:"Remo unilateral con mancuerna", url:"https://www.google.com/search?q=single+arm+dumbbell+row+form&tbm=isch", sets:"× 8 c/lado", desc:"Apoyo en colchoneta, codo al techo, rango completo.", tip:"Cambia de lado sin descanso entre las 8 reps." },
+        { name:"Zancadas alternas con mancuernas", url:"https://www.google.com/search?q=dumbbell+alternating+lunges+form&tbm=isch", sets:"× 10 c/lado", desc:"Paso largo, rodilla trasera baja, torso erguido.", tip:"Mantén el peso en el talón delantero al subir." },
+        { name:"Press de hombro con mancuernas", url:"https://www.google.com/search?q=dumbbell+shoulder+press+standing+form&tbm=isch", sets:"× 12", desc:"Empuja hacia arriba sin arquear la espalda baja.", tip:"Exhala al subir, inhala al bajar." },
+        { name:"Glute bridge con mancuerna", url:"https://www.google.com/search?q=dumbbell+glute+bridge+form&tbm=isch", sets:"× 15", desc:"Cadera al techo, pausa 1 seg arriba, glúteo apretado.", tip:"No des rebote — baja controlado." },
+        { name:"Plancha + toque de hombro alterno", url:"https://www.google.com/search?q=plank+shoulder+tap+exercise+form&tbm=isch", sets:"× 20 total", desc:"En posición de plancha, toca el hombro opuesto sin rotar las caderas.", tip:"Abre un poco los pies para más estabilidad." }
+      ]}
+    ]
+  }
+};
+
+function openDetail(key) {
+  const r = R[key];
+  document.getElementById('detail-title').textContent = r.title;
+  document.getElementById('detail-focus').textContent = r.focus;
+  let html = '';
+  r.blocks.forEach(b => {
+    html += `<div class="block-label">${b.label}</div>`;
+    b.exs.forEach(ex => {
+      html += `<div class="ex-item">
+        <div class="ex-top">
+          <div class="ex-left">
+            <a class="ex-link" href="${ex.url}" target="_blank">
+              ${ex.name}
+              <svg class="ex-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <div class="ex-desc">${ex.desc}</div>
+            <div class="ex-tip">${ex.tip}</div>
+          </div>
+          <div class="ex-sets">${ex.sets}</div>
+        </div>
+      </div>`;
+    });
+  });
+  document.getElementById('detail-content').innerHTML = html;
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('detail').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  document.getElementById('detail').style.display = 'none';
+  document.getElementById('home').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
