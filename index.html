@@ -5,75 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Rutinas Mosset">
+<meta name="apple-mobile-web-app-title" content="Rutinas">
 <meta name="theme-color" content="#0f0f0f">
-<title>Rutinas Mosset</title>
+<title>Rutinas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0f0f0f;
-  --bg2: #181818;
-  --bg3: #222222;
-  --border: rgba(255,255,255,0.08);
-  --border2: rgba(255,255,255,0.14);
-  --text: #f0f0f0;
-  --text2: #999;
-  --text3: #666;
-  --push: #7F77DD;
-  --push-bg: rgba(127,119,221,0.12);
-  --pull: #1D9E75;
-  --pull-bg: rgba(29,158,117,0.12);
-  --legs: #BA7517;
-  --legs-bg: rgba(186,117,23,0.12);
-  --core: #D85A30;
-  --core-bg: rgba(216,90,48,0.12);
-  --radius: 14px;
-  --radius-sm: 8px;
+  --bg: #0f0f0f; --bg2: #181818; --bg3: #222222;
+  --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+  --text: #f0f0f0; --text2: #999; --text3: #666;
+  --push: #7F77DD; --push-bg: rgba(127,119,221,0.12);
+  --pull: #1D9E75; --pull-bg: rgba(29,158,117,0.12);
+  --legs: #BA7517; --legs-bg: rgba(186,117,23,0.12);
+  --core: #D85A30; --core-bg: rgba(216,90,48,0.12);
+  --radius: 14px; --radius-sm: 8px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html { background: var(--bg); }
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100dvh;
-  max-width: 480px;
-  margin: 0 auto;
-}
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100dvh; max-width: 480px; margin: 0 auto; }
 
-/* Header */
-.app-header {
-  padding: 56px 20px 20px;
-  border-bottom: 0.5px solid var(--border);
-}
-.app-header h1 { font-size: 22px; font-weight: 500; letter-spacing: -0.3px; }
-.app-header p { font-size: 13px; color: var(--text3); margin-top: 4px; }
+#gym-select { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; padding: 32px 24px 48px; }
+.gs-title { font-size: 26px; font-weight: 500; letter-spacing: -0.5px; margin-bottom: 6px; }
+.gs-sub { font-size: 14px; color: var(--text3); margin-bottom: 40px; }
+.gs-cards { display: flex; flex-direction: column; gap: 12px; }
+.gs-card { background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 20px; cursor: pointer; transition: background 0.15s, border-color 0.15s; display: flex; align-items: center; gap: 16px; -webkit-user-select: none; }
+.gs-card:active { background: var(--bg3); border-color: var(--border2); }
+.gs-icon { width: 44px; height: 44px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.gs-card-title { font-size: 16px; font-weight: 500; margin-bottom: 3px; }
+.gs-card-sub { font-size: 12px; color: var(--text3); line-height: 1.5; }
 
-/* Home */
-#home { padding: 16px 16px 40px; }
-.section-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--text3);
-  text-transform: uppercase;
-  padding: 0 4px;
-  margin-bottom: 10px;
-  margin-top: 24px;
-}
+.app-header { padding: 56px 20px 16px; border-bottom: 0.5px solid var(--border); display: flex; align-items: flex-end; justify-content: space-between; }
+.app-header-left h1 { font-size: 20px; font-weight: 500; letter-spacing: -0.3px; }
+.app-header-left p { font-size: 12px; color: var(--text3); margin-top: 3px; }
+.switch-gym-btn { font-size: 12px; color: var(--text3); background: var(--bg3); border: 0.5px solid var(--border); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-family: 'DM Sans', sans-serif; white-space: nowrap; }
+
+#home { display: none; padding: 16px 16px 40px; }
+.section-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--text3); text-transform: uppercase; padding: 0 4px; margin-bottom: 10px; margin-top: 24px; }
 .section-label:first-child { margin-top: 8px; }
 .cards-list { display: flex; flex-direction: column; gap: 10px; }
-.routine-card {
-  background: var(--bg2);
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-  -webkit-user-select: none;
-}
+.routine-card { background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 16px; cursor: pointer; transition: background 0.15s, border-color 0.15s; -webkit-user-select: none; }
 .routine-card:active { background: var(--bg3); border-color: var(--border2); }
 .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
 .card-icon { width: 32px; height: 32px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; }
@@ -88,275 +60,72 @@ body {
 .tag-core { background: var(--core-bg); color: var(--core); }
 .when-box { background: var(--bg3); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 12px; color: var(--text2); line-height: 1.55; }
 .when-box strong { color: var(--text); font-weight: 500; }
-.card-chevron { color: var(--text3); }
+.var-badge { font-family: 'DM Mono', monospace; font-size: 10px; padding: 2px 7px; border-radius: 999px; background: var(--bg3); color: var(--text3); margin-left: 6px; vertical-align: middle; }
 
-/* Variante badge */
-.var-badge {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--bg3);
-  color: var(--text3);
-  margin-left: 8px;
-  vertical-align: middle;
-}
-
-/* Detail */
 #detail { display: none; }
-.detail-header {
-  padding: 56px 20px 16px;
-  border-bottom: 0.5px solid var(--border);
-  position: sticky; top: 0;
-  background: var(--bg); z-index: 10;
-}
-.back-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 13px; color: var(--text3);
-  background: none; border: none; cursor: pointer;
-  padding: 0; margin-bottom: 12px;
-  font-family: 'DM Sans', sans-serif;
-}
+.detail-header { padding: 56px 20px 16px; border-bottom: 0.5px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 10; }
+.back-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text3); background: none; border: none; cursor: pointer; padding: 0; margin-bottom: 12px; font-family: 'DM Sans', sans-serif; }
 .back-btn:active { color: var(--text); }
 .detail-title { font-size: 19px; font-weight: 500; letter-spacing: -0.2px; }
 .detail-focus { font-size: 12px; color: var(--text3); margin-top: 3px; }
 .detail-body { padding: 16px 16px 40px; }
-.block-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px; letter-spacing: 0.08em;
-  color: var(--text3); text-transform: uppercase;
-  margin: 20px 0 10px;
-}
+
+.block-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: var(--text3); text-transform: uppercase; margin: 20px 0 10px; }
 .block-label:first-child { margin-top: 4px; }
+.rest-note { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; margin-bottom: 10px; margin-top: -6px; }
+
 .ex-item { background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 8px; }
 .ex-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .ex-left { flex: 1; min-width: 0; }
-.ex-link {
-  font-size: 14px; font-weight: 500; color: var(--text);
-  text-decoration: none; display: inline-flex; align-items: center; gap: 5px; line-height: 1.3;
-}
+.ex-link { font-size: 14px; font-weight: 500; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; line-height: 1.3; }
 .ex-link-icon { width: 12px; height: 12px; opacity: 0.35; flex-shrink: 0; }
 .ex-link:active { opacity: 0.6; }
 .ex-sets { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text3); white-space: nowrap; padding-top: 2px; flex-shrink: 0; }
 .ex-desc { font-size: 12px; color: var(--text2); margin-top: 6px; line-height: 1.55; }
 .ex-tip { font-size: 11px; color: var(--text3); margin-top: 7px; line-height: 1.5; padding-left: 10px; border-left: 1.5px solid var(--border2); }
-
-/* SVG helpers */
-.chevron-svg { flex-shrink: 0; }
+.ex-rest { font-size: 11px; color: var(--text3); margin-top: 5px; font-family: 'DM Mono', monospace; }
 </style>
 </head>
 <body>
 
-<div id="home">
-  <div class="app-header">
-    <h1>Rutinas Mosset</h1>
-    <p>Mancuernas · Peso corporal · 30–40 min</p>
-  </div>
-  <div style="padding:16px 16px 40px;">
-
-    <!-- PUSH -->
-    <div class="section-label">Push — Pecho · Hombro · Trícep</div>
-    <div class="cards-list">
-      <div class="routine-card" onclick="openDetail('P1')">
-        <div class="card-top">
-          <div class="card-icon" style="background:var(--push-bg);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--push)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="card-dur">~35 min</span>
-            <svg class="chevron-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-        </div>
-        <div class="card-title">Push — Variante 1 <span class="var-badge">V1</span></div>
-        <div class="card-sub">Push-up plano · Press hombro · Fondos · Laterales</div>
-        <div class="muscle-tags">
-          <span class="mtag tag-push">Pecho</span>
-          <span class="mtag tag-push">Hombro</span>
-          <span class="mtag tag-push">Trícep</span>
-        </div>
-        <div class="when-box"><strong>Ideal cuando:</strong> ayer hiciste Pull o Pierna. Alterna con V2 cada vez que toque Push para no repetir el mismo estímulo.</div>
+<div id="gym-select">
+  <div class="gs-title">¿Dónde entrenas hoy?</div>
+  <div class="gs-sub">Selecciona el gym para ver las rutinas disponibles</div>
+  <div class="gs-cards">
+    <div class="gs-card" onclick="selectGym('mosset')">
+      <div class="gs-icon" style="background:var(--push-bg);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--push)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       </div>
-
-      <div class="routine-card" onclick="openDetail('P2')">
-        <div class="card-top">
-          <div class="card-icon" style="background:var(--push-bg);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--push)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="card-dur">~35 min</span>
-            <svg class="chevron-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-        </div>
-        <div class="card-title">Push — Variante 2 <span class="var-badge">V2</span></div>
-        <div class="card-sub">Push-up declinado · Press inclinado fitball · Extensión trícep</div>
-        <div class="muscle-tags">
-          <span class="mtag tag-push">Pecho superior</span>
-          <span class="mtag tag-push">Hombro</span>
-          <span class="mtag tag-push">Trícep</span>
-        </div>
-        <div class="when-box"><strong>Ideal cuando:</strong> ya hiciste V1 la sesión anterior de Push. Más énfasis en pecho superior e inclinado con el fitball.</div>
+      <div style="flex:1;">
+        <div class="gs-card-title">Gym Mosset</div>
+        <div class="gs-card-sub">Mancuernas · Peso corporal · Máquina multifunción · 30–40 min</div>
       </div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
     </div>
-
-    <!-- PULL -->
-    <div class="section-label">Pull — Espalda · Bícep · Antebrazo</div>
-    <div class="cards-list">
-      <div class="routine-card" onclick="openDetail('L1')">
-        <div class="card-top">
-          <div class="card-icon" style="background:var(--pull-bg);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--pull)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="card-dur">~35 min</span>
-            <svg class="chevron-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-        </div>
-        <div class="card-title">Pull — Variante 1 <span class="var-badge">V1</span></div>
-        <div class="card-sub">Dominadas asistidas · Remo · Curl bícep · Core</div>
-        <div class="muscle-tags">
-          <span class="mtag tag-pull">Espalda</span>
-          <span class="mtag tag-pull">Bícep</span>
-          <span class="mtag tag-pull">Antebrazo</span>
-          <span class="mtag tag-core">Core</span>
-        </div>
-        <div class="when-box"><strong>Ideal cuando:</strong> ayer hiciste Push o Pierna. Perfecto también el día después de montar bici larga.</div>
+    <div class="gs-card" onclick="selectGym('externo')">
+      <div class="gs-icon" style="background:var(--pull-bg);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--pull)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
       </div>
-
-      <div class="routine-card" onclick="openDetail('L2')">
-        <div class="card-top">
-          <div class="card-icon" style="background:var(--pull-bg);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--pull)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="card-dur">~35 min</span>
-            <svg class="chevron-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-        </div>
-        <div class="card-title">Pull — Variante 2 <span class="var-badge">V2</span></div>
-        <div class="card-sub">Remo bilateral · Curl martillo · Face pull · Plancha</div>
-        <div class="muscle-tags">
-          <span class="mtag tag-pull">Espalda</span>
-          <span class="mtag tag-pull">Bícep</span>
-          <span class="mtag tag-pull">Antebrazo</span>
-          <span class="mtag tag-core">Core</span>
-        </div>
-        <div class="when-box"><strong>Ideal cuando:</strong> ya hiciste V1 la sesión anterior de Pull. Más énfasis en antebrazo y estabilidad escapular.</div>
+      <div style="flex:1;">
+        <div class="gs-card-title">Gym Externo</div>
+        <div class="gs-card-sub">Barra libre · Máquinas · Cable · Prensa · 45–55 min</div>
       </div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
     </div>
-
-    <!-- PIERNA -->
-    <div class="section-label">Pierna — Cuádriceps · Femorales · Glúteo · Pantorrilla</div>
-    <div class="cards-list">
-      <div class="routine-card" onclick="openDetail('PI1')">
-        <div class="card-top">
-          <div class="card-icon" style="background:var(--legs-bg);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--legs)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="card-dur">~35 min</span>
-            <svg class="chevron-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-        </div>
-        <div class="card-title">Pierna — Variante 1 <span class="var-badge">V1</span></div>
-        <div class="card-sub">Goblet · Zancadas · RDL · Glute bridge · Pantorrilla</div>
-        <div class="muscle-tags">
-          <span class="mtag tag-legs">Cuádriceps</span>
-          <span class="mtag tag-legs">Femorales</span>
-          <span class="mtag tag-legs">Glúteo</span>
-          <span class="mtag tag-legs">Pantorrilla</span>
-        </div>
-        <div class="when-box"><strong>Ideal cuando:</strong> no montas bici ese día o la montas en la tarde. Evita si ya llevas 50+ km en las piernas ese mismo día.</div>
-      </div>
-
-      <div class="routine-card" onclick="openDetail('PI2')">
-        <div class="card-top">
-          <div class="card-icon" style="background:var(--legs-bg);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--legs)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="card-dur">~35 min</span>
-            <svg class="chevron-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-        </div>
-        <div class="card-title">Pierna — Variante 2 <span class="var-badge">V2</span></div>
-        <div class="card-sub">Bulgarian · Sentadilla sumo · Hip thrust · Step-up</div>
-        <div class="muscle-tags">
-          <span class="mtag tag-legs">Cuádriceps</span>
-          <span class="mtag tag-legs">Femorales</span>
-          <span class="mtag tag-legs">Glúteo</span>
-          <span class="mtag tag-legs">Pantorrilla</span>
-        </div>
-        <div class="when-box"><strong>Ideal cuando:</strong> ya hiciste V1 la sesión anterior de Pierna. Más énfasis unilateral y glúteo — ideal antes de un día de bici.</div>
-      </div>
-    </div>
-
-    <!-- FULL BODY -->
-    <div class="section-label">Full Body — Cuando el tiempo es poco</div>
-    <div class="cards-list">
-      <div class="routine-card" onclick="openDetail('FA')">
-        <div class="card-top">
-          <div class="card-icon" style="background:var(--core-bg);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--core)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="card-dur">~35 min</span>
-            <svg class="chevron-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-        </div>
-        <div class="card-title">Full Body — Opción A</div>
-        <div class="card-sub">Push + Pierna con énfasis empuje</div>
-        <div class="muscle-tags">
-          <span class="mtag tag-push">Pecho</span><span class="mtag tag-push">Hombro</span>
-          <span class="mtag tag-legs">Cuádriceps</span><span class="mtag tag-legs">Glúteo</span>
-          <span class="mtag tag-push">Trícep</span>
-        </div>
-        <div class="when-box"><strong>Ideal cuando:</strong> ayer hiciste espalda o pull. Evita si ayer hiciste hombro o pecho — espera 48h.</div>
-      </div>
-
-      <div class="routine-card" onclick="openDetail('FB')">
-        <div class="card-top">
-          <div class="card-icon" style="background:var(--core-bg);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--core)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="card-dur">~35 min</span>
-            <svg class="chevron-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-        </div>
-        <div class="card-title">Full Body — Opción B</div>
-        <div class="card-sub">Pull + Pierna con énfasis jalón y core</div>
-        <div class="muscle-tags">
-          <span class="mtag tag-pull">Espalda</span><span class="mtag tag-pull">Bícep</span>
-          <span class="mtag tag-legs">Femorales</span><span class="mtag tag-legs">Glúteo</span>
-          <span class="mtag tag-core">Core</span>
-        </div>
-        <div class="when-box"><strong>Ideal cuando:</strong> ayer hiciste pecho o hombro. Perfecta el día después de montar bici larga.</div>
-      </div>
-
-      <div class="routine-card" onclick="openDetail('FC')">
-        <div class="card-top">
-          <div class="card-icon" style="background:var(--core-bg);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--core)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="card-dur">~30 min</span>
-            <svg class="chevron-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-          </div>
-        </div>
-        <div class="card-title">Full Body — Opción C</div>
-        <div class="card-sub">Circuito completo en una sola sesión</div>
-        <div class="muscle-tags">
-          <span class="mtag tag-push">Pecho</span><span class="mtag tag-pull">Espalda</span>
-          <span class="mtag tag-legs">Pierna</span><span class="mtag tag-core">Core</span>
-        </div>
-        <div class="when-box"><strong>Ideal cuando:</strong> solo tienes una sesión en la semana o llevas más de 3 días sin entrenar.</div>
-      </div>
-    </div>
-
   </div>
 </div>
 
-<!-- DETAIL VIEW -->
+<div id="home">
+  <div class="app-header">
+    <div class="app-header-left">
+      <h1 id="home-title"></h1>
+      <p id="home-sub"></p>
+    </div>
+    <button class="switch-gym-btn" onclick="switchGym()">Cambiar gym</button>
+  </div>
+  <div id="home-content" style="padding:16px 16px 40px;"></div>
+</div>
+
 <div id="detail">
   <div class="detail-header">
     <button class="back-btn" onclick="goHome()">
@@ -372,241 +141,415 @@ body {
 <script>
 const LINK_ICON = `<svg class="ex-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
 
-const R = {
-
-  P1: {
-    title: "Push — Variante 1",
-    focus: "Pecho · Hombro · Trícep · ~35 min",
-    blocks: [
-      { label: "Calentamiento — 4 min", exs: [
-        { name:"Círculos de hombro + rotación torácica", url:"https://www.google.com/search?q=shoulder+circles+thoracic+rotation+warmup&tbm=isch", sets:"2 × 10", desc:"Círculos amplios de hombro en ambas direcciones, luego rotación del torso con brazos extendidos.", tip:"Movilidad pura — suave y amplio, no velocidad." },
-        { name:"Push-up suave", url:"https://www.google.com/search?q=push+up+warmup+form&tbm=isch", sets:"1 × 10", desc:"10 reps lentas para activar pecho, hombro y trícep antes de cargar.", tip:"No es trabajo todavía — solo activa las articulaciones." }
+// ─── MOSSET ───────────────────────────────────────────────────────
+const MOSSET = {
+  sections: [
+    { label:"Push — Pecho · Hombro · Trícep", cards:[
+      { id:"P1", icon:"push", title:"Push — Variante 1", badge:"V1", sub:"Push-up plano · Press hombro · Fondos · Laterales", tags:[["push","Pecho"],["push","Hombro"],["push","Trícep"]], dur:"~35 min", when:"Ideal cuando ayer hiciste Pull o Pierna. Alterna con V2 cada vez que toque Push." },
+      { id:"P2", icon:"push", title:"Push — Variante 2", badge:"V2", sub:"Push-up declinado · Press inclinado fitball · Extensión trícep", tags:[["push","Pecho superior"],["push","Hombro"],["push","Trícep"]], dur:"~35 min", when:"Ya hiciste V1 la sesión anterior de Push. Más énfasis en pecho superior con el fitball." }
+    ]},
+    { label:"Pull — Espalda · Bícep · Antebrazo", cards:[
+      { id:"L1", icon:"pull", title:"Pull — Variante 1", badge:"V1", sub:"Dominadas · Remo · Curl bícep · Core", tags:[["pull","Espalda"],["pull","Bícep"],["pull","Antebrazo"],["core","Core"]], dur:"~35 min", when:"Ideal cuando ayer hiciste Push o Pierna. Perfecto el día después de bici larga." },
+      { id:"L2", icon:"pull", title:"Pull — Variante 2", badge:"V2", sub:"Remo bilateral · Curl martillo · Face pull · Plancha", tags:[["pull","Espalda"],["pull","Bícep"],["pull","Antebrazo"],["core","Core"]], dur:"~35 min", when:"Ya hiciste V1 la sesión anterior. Más énfasis en antebrazo y estabilidad escapular." }
+    ]},
+    { label:"Pierna — Cuádriceps · Femorales · Glúteo · Pantorrilla", cards:[
+      { id:"PI1", icon:"legs", title:"Pierna — Variante 1", badge:"V1", sub:"Goblet · Zancadas · RDL · Glute bridge · Pantorrilla", tags:[["legs","Cuádriceps"],["legs","Femorales"],["legs","Glúteo"],["legs","Pantorrilla"]], dur:"~35 min", when:"No montas bici ese día o la montas en la tarde. Evita si ya llevas 50+ km ese mismo día." },
+      { id:"PI2", icon:"legs", title:"Pierna — Variante 2", badge:"V2", sub:"Bulgarian · Sentadilla sumo · Hip thrust · Step-up", tags:[["legs","Cuádriceps"],["legs","Femorales"],["legs","Glúteo"],["legs","Pantorrilla"]], dur:"~35 min", when:"Ya hiciste V1 la sesión anterior. Más énfasis unilateral y glúteo — ideal antes de bici." }
+    ]},
+    { label:"Full Body — Cuando el tiempo es poco", cards:[
+      { id:"FA", icon:"core", title:"Full Body — Opción A", badge:null, sub:"Push + Pierna", tags:[["push","Pecho"],["push","Hombro"],["legs","Cuádriceps"],["legs","Glúteo"],["push","Trícep"]], dur:"~35 min", when:"Ayer hiciste espalda o pull. Evita si ayer hiciste hombro o pecho." },
+      { id:"FB", icon:"core", title:"Full Body — Opción B", badge:null, sub:"Pull + Pierna", tags:[["pull","Espalda"],["pull","Bícep"],["legs","Femorales"],["legs","Glúteo"],["core","Core"]], dur:"~35 min", when:"Ayer hiciste pecho o hombro. Perfecta el día después de bici larga." },
+      { id:"FC", icon:"core", title:"Full Body — Opción C", badge:null, sub:"Circuito completo · 4 rondas", tags:[["push","Pecho"],["pull","Espalda"],["legs","Pierna"],["core","Core"]], dur:"~30 min", when:"Solo tienes una sesión en la semana o llevas más de 3 días sin entrenar." }
+    ]}
+  ],
+  routines: {
+    P1:{ title:"Push — Variante 1", focus:"Pecho · Hombro · Trícep · ~35 min", blocks:[
+      { label:"Calentamiento — 4 min", rest:null, exs:[
+        { name:"Círculos de hombro + rotación torácica", url:"https://www.google.com/search?q=shoulder+circles+thoracic+rotation+warmup&tbm=isch", sets:"2 × 10", desc:"Círculos amplios de hombro en ambas direcciones, luego rotación del torso con brazos extendidos.", tip:"Movilidad pura — suave y amplio, sin velocidad.", rest:null },
+        { name:"Push-up suave", url:"https://www.google.com/search?q=push+up+warmup+form&tbm=isch", sets:"1 × 10", desc:"10 reps lentas para activar pecho, hombro y trícep antes de cargar.", tip:"No es trabajo todavía — solo activa las articulaciones.", rest:null }
       ]},
-      { label: "Principal — 28 min", exs: [
-        { name:"Push-up", url:"https://www.google.com/search?q=push+up+correct+form&tbm=isch", sets:"4 × 12–15", desc:"Manos al ancho de hombros, codos a ~45° del cuerpo (no en T), cuerpo recto de cabeza a talones.", tip:"Baja 2 seg, sube explosivo. Pon los pies en el step si quieres más carga." },
-        { name:"Press de hombro con mancuernas", url:"https://www.google.com/search?q=dumbbell+shoulder+press+form&tbm=isch", sets:"3 × 12", desc:"Sentado o de pie, mancuernas a la altura de las orejas, empuja hacia arriba sin arquear la espalda baja.", tip:"No bloquees los codos arriba. Abdomen activado durante todo el movimiento." },
-        { name:"Elevaciones laterales", url:"https://www.google.com/search?q=dumbbell+lateral+raise+form&tbm=isch", sets:"3 × 15", desc:"Codos levemente doblados, sube los brazos hasta la horizontal, baja controlado.", tip:"Peso ligero y forma perfecta. No subir más del nivel del hombro." },
-        { name:"Fondos en máquina (dips)", url:"https://www.google.com/search?q=assisted+dips+machine+tricep+form&tbm=isch", sets:"3 × 12", desc:"Torso recto y vertical, codos atrás no hacia los lados. Baja a 90° y sube sin bloquear.", tip:"Torso vertical = más trícep. Inclinar adelante = más pecho. Progresa bajando la asistencia." },
-        { name:"Curl martillo con mancuernas", url:"https://www.google.com/search?q=dumbbell+hammer+curl+form&tbm=isch", sets:"3 × 12", desc:"Agarre neutro (pulgares arriba), sube sin girar la muñeca. Codo fijo al costado.", tip:"Fortalece bícep braquial y antebrazo — muy útil para el agarre en la bici." }
+      { label:"Principal — Pecho completo primero", rest:"90 seg entre series de compuestos · 60 seg en aislamientos", exs:[
+        { name:"Push-up", url:"https://www.google.com/search?q=push+up+correct+form&tbm=isch", sets:"4 × 12–15", desc:"Manos al ancho de hombros, codos a ~45° del cuerpo, cuerpo recto.", tip:"Baja 2 seg, sube explosivo. Pon los pies en el step para más carga.", rest:"90 seg" },
+        { name:"Press de hombro con mancuernas", url:"https://www.google.com/search?q=dumbbell+shoulder+press+form&tbm=isch", sets:"3 × 10–12", desc:"Sentado o de pie, mancuernas a la altura de las orejas, empuja sin arquear la espalda.", tip:"Abdomen activado durante todo el movimiento. No bloquees los codos arriba.", rest:"90 seg" },
+        { name:"Elevaciones laterales", url:"https://www.google.com/search?q=dumbbell+lateral+raise+form&tbm=isch", sets:"3 × 12", desc:"Codos levemente doblados, sube hasta la horizontal, baja controlado 2 seg.", tip:"Peso ligero y forma perfecta. No subir más del nivel del hombro.", rest:"60 seg" }
       ]},
-      { label: "Finisher — 3 min", exs: [
-        { name:"Elevaciones frontales con mancuerna", url:"https://www.google.com/search?q=dumbbell+front+raise+form&tbm=isch", sets:"3 × 12", desc:"Brazos casi extendidos, sube la mancuerna hasta la horizontal al frente. Baja controlado.", tip:"Complementa las laterales trabajando la parte anterior del hombro. Peso ligero." }
+      { label:"Trícep al final — fresco y con más carga", rest:"60 seg entre series", exs:[
+        { name:"Fondos en máquina (dips)", url:"https://www.google.com/search?q=assisted+dips+machine+tricep+form&tbm=isch", sets:"3 × 10–12", desc:"Torso recto y vertical, codos atrás. Baja a 90° y sube sin bloquear.", tip:"Torso vertical = más trícep. Progresa bajando la asistencia cada semana.", rest:"60 seg" },
+        { name:"Extensión de trícep sobre la cabeza", url:"https://www.google.com/search?q=tricep+overhead+extension+dumbbell+form&tbm=isch", sets:"3 × 12", desc:"Mancuerna con ambas manos, codos apuntando al techo. Baja detrás de la cabeza y extiende.", tip:"Los codos no deben abrirse. Trabaja la cabeza larga del trícep.", rest:"60 seg" }
       ]}
-    ]
-  },
-
-  P2: {
-    title: "Push — Variante 2",
-    focus: "Pecho superior · Hombro · Trícep · ~35 min",
-    blocks: [
-      { label: "Calentamiento — 4 min", exs: [
-        { name:"Círculos de hombro + rotación torácica", url:"https://www.google.com/search?q=shoulder+circles+thoracic+rotation+warmup&tbm=isch", sets:"2 × 10", desc:"Círculos amplios de hombro y rotación del torso con brazos extendidos.", tip:"Movilidad pura — suave y amplio." },
-        { name:"Push-up suave", url:"https://www.google.com/search?q=push+up+warmup+form&tbm=isch", sets:"1 × 10", desc:"10 reps lentas para activar las articulaciones.", tip:"Solo activación — sin esfuerzo." }
+    ]},
+    P2:{ title:"Push — Variante 2", focus:"Pecho superior · Hombro · Trícep · ~35 min", blocks:[
+      { label:"Calentamiento — 4 min", rest:null, exs:[
+        { name:"Círculos de hombro + rotación torácica", url:"https://www.google.com/search?q=shoulder+circles+thoracic+rotation+warmup&tbm=isch", sets:"2 × 10", desc:"Círculos amplios de hombro y rotación del torso.", tip:"Movilidad pura — suave y amplio.", rest:null },
+        { name:"Push-up suave", url:"https://www.google.com/search?q=push+up+warmup+form&tbm=isch", sets:"1 × 10", desc:"10 reps lentas para activar las articulaciones.", tip:"Solo activación.", rest:null }
       ]},
-      { label: "Principal — 28 min", exs: [
-        { name:"Push-up declinado (pies en step)", url:"https://www.google.com/search?q=decline+push+up+step+form&tbm=isch", sets:"4 × 10–12", desc:"Pies apoyados en el step, manos en el suelo. Más activación de pecho superior y hombro anterior.", tip:"Cuanto más alto el step, más difícil. Cuerpo recto igual que el push-up normal." },
-        { name:"Press inclinado con mancuernas sobre fitball", url:"https://www.google.com/search?q=dumbbell+incline+press+stability+ball+form&tbm=isch", sets:"3 × 10–12", desc:"Espalda apoyada en el fitball en ángulo ~45°, empuja hacia arriba y levemente al centro.", tip:"El fitball como banco inclinado. Activa más estabilizadores que un banco fijo." },
-        { name:"Press de hombro Arnold", url:"https://www.google.com/search?q=arnold+press+dumbbell+form&tbm=isch", sets:"3 × 12", desc:"Empieza con mancuernas frente al pecho (palmas hacia ti), rota hacia afuera al subir hasta la posición de press normal.", tip:"Trabaja las 3 cabezas del hombro en un solo movimiento. Más completo que el press normal." },
-        { name:"Extensión de trícep sobre la cabeza", url:"https://www.google.com/search?q=tricep+overhead+extension+dumbbell+form&tbm=isch", sets:"3 × 12", desc:"Mancuerna con ambas manos sobre la cabeza, codos apuntando al techo. Baja detrás de la cabeza y extiende.", tip:"Los codos no deben abrirse. Trabaja la cabeza larga del trícep que los fondos no alcanzan tan bien." },
-        { name:"Fondos en máquina (dips)", url:"https://www.google.com/search?q=assisted+dips+machine+tricep+form&tbm=isch", sets:"3 × 12", desc:"Torso recto, codos atrás. Baja a 90° y sube sin bloquear.", tip:"Progresa bajando la asistencia respecto a la última vez que lo hiciste." }
+      { label:"Principal — Pecho completo primero", rest:"90 seg entre series", exs:[
+        { name:"Push-up declinado (pies en step)", url:"https://www.google.com/search?q=decline+push+up+step+form&tbm=isch", sets:"4 × 10–12", desc:"Pies apoyados en el step, manos en el suelo. Más activación de pecho superior.", tip:"Cuanto más alto el step, más difícil. Cuerpo recto igual que el push-up normal.", rest:"90 seg" },
+        { name:"Press inclinado con mancuernas sobre fitball", url:"https://www.google.com/search?q=dumbbell+incline+press+stability+ball+form&tbm=isch", sets:"3 × 10–12", desc:"Espalda apoyada en el fitball en ángulo ~45°, empuja hacia arriba y levemente al centro.", tip:"El fitball como banco inclinado. Activa más estabilizadores que un banco fijo.", rest:"90 seg" },
+        { name:"Press de hombro Arnold", url:"https://www.google.com/search?q=arnold+press+dumbbell+form&tbm=isch", sets:"3 × 12", desc:"Empieza con mancuernas frente al pecho (palmas hacia ti), rota hacia afuera al subir.", tip:"Trabaja las 3 cabezas del hombro en un solo movimiento.", rest:"60 seg" }
       ]},
-      { label: "Finisher — 3 min", exs: [
-        { name:"Aperturas con mancuernas sobre fitball", url:"https://www.google.com/search?q=dumbbell+chest+fly+stability+ball+form&tbm=isch", sets:"3 × 12", desc:"Espalda sobre el fitball, brazos extendidos a los lados con codos levemente doblados. Une las mancuernas arriba.", tip:"Movimiento de abrazar un árbol. Peso muy ligero — es aislamiento, no fuerza." }
+      { label:"Trícep al final", rest:"60 seg entre series", exs:[
+        { name:"Fondos en máquina (dips)", url:"https://www.google.com/search?q=assisted+dips+machine+tricep+form&tbm=isch", sets:"3 × 10–12", desc:"Torso recto, codos atrás. Baja a 90°, sube sin bloquear.", tip:"Progresa bajando la asistencia respecto a la última vez.", rest:"60 seg" },
+        { name:"Aperturas con mancuernas sobre fitball", url:"https://www.google.com/search?q=dumbbell+chest+fly+stability+ball+form&tbm=isch", sets:"3 × 12", desc:"Espalda sobre el fitball, brazos extendidos a los lados. Une las mancuernas arriba.", tip:"Movimiento de abrazar un árbol. Peso muy ligero — es aislamiento puro.", rest:"60 seg" }
       ]}
-    ]
-  },
-
-  L1: {
-    title: "Pull — Variante 1",
-    focus: "Espalda · Bícep · Antebrazo · Core · ~35 min",
-    blocks: [
-      { label: "Calentamiento — 4 min", exs: [
-        { name:"Superman isométrico", url:"https://www.google.com/search?q=superman+hold+exercise+form&tbm=isch", sets:"2 × 8", desc:"Boca abajo, levanta simultáneamente brazos y piernas del suelo y aguanta 2–3 seg.", tip:"Activa la cadena posterior completa. Enfoca en apretar glúteos y omóplatos." },
-        { name:"Gato-vaca (cat-cow)", url:"https://www.google.com/search?q=cat+cow+stretch+form&tbm=isch", sets:"1 × 10", desc:"En cuatro patas, alterna arquear la espalda hacia arriba (gato) y hundirla hacia abajo (vaca).", tip:"Moviliza la columna antes de cargar la espalda." }
+    ]},
+    L1:{ title:"Pull — Variante 1", focus:"Espalda · Bícep · Antebrazo · Core · ~35 min", blocks:[
+      { label:"Calentamiento — 4 min", rest:null, exs:[
+        { name:"Superman isométrico", url:"https://www.google.com/search?q=superman+hold+exercise+form&tbm=isch", sets:"2 × 8", desc:"Boca abajo, levanta simultáneamente brazos y piernas del suelo y aguanta 2–3 seg.", tip:"Activa la cadena posterior completa.", rest:null },
+        { name:"Gato-vaca (cat-cow)", url:"https://www.google.com/search?q=cat+cow+stretch+form&tbm=isch", sets:"1 × 10", desc:"En cuatro patas, alterna arquear la espalda hacia arriba y hundirla hacia abajo.", tip:"Moviliza la columna antes de cargar la espalda.", rest:null }
       ]},
-      { label: "Principal — 28 min", exs: [
-        { name:"Dominadas asistidas en máquina", url:"https://www.google.com/search?q=assisted+pull+up+machine+form&tbm=isch", sets:"3 × 10", desc:"Agarre prono, manos un poco más anchas que los hombros. Jala los codos hacia abajo y atrás.", tip:"El movimiento parte de los omóplatos, no de los bíceps. Si no hay máquina, usa jalón al pecho con agarre prono." },
-        { name:"Remo con mancuerna unilateral", url:"https://www.google.com/search?q=single+arm+dumbbell+row+form&tbm=isch", sets:"3 × 12 c/lado", desc:"Apoyo de una mano en la colchoneta o step, torso paralelo al suelo. Jala el codo hacia el techo.", tip:"El hombro del lado que jala no debe rotar. Rango completo: brazo extendido abajo, codo sobre el torso arriba." },
-        { name:"Curl de bícep alternado", url:"https://www.google.com/search?q=dumbbell+alternating+bicep+curl+form&tbm=isch", sets:"3 × 12", desc:"Codo fijo al costado, gira la muñeca hacia afuera al final del movimiento.", tip:"Baja lento 2 seg — la fase excéntrica es donde más trabaja el bícep." },
-        { name:"Curl de antebrazo (wrist curl) con mancuerna", url:"https://www.google.com/search?q=dumbbell+wrist+curl+forearm+form&tbm=isch", sets:"3 × 15", desc:"Sentado, antebrazo apoyado en el muslo, muñeca fuera de la rodilla. Sube y baja la mancuerna con la muñeca.", tip:"Peso muy ligero. Clave para el agarre en la bici y para prevenir lesiones de muñeca." },
-        { name:"Remo bilateral inclinado con mancuernas", url:"https://www.google.com/search?q=bent+over+dumbbell+row+both+arms+form&tbm=isch", sets:"3 × 12", desc:"Torso inclinado a 45°, ambas mancuernas cuelgan. Jala los codos hacia atrás simultáneamente.", tip:"No uses el torso para impulsar. Retrae los omóplatos al final del movimiento." }
+      { label:"Principal — Espalda completa primero", rest:"90 seg entre series de compuestos · 60 seg en aislamientos", exs:[
+        { name:"Dominadas negativas (asistidas)", url:"https://www.google.com/search?q=assisted+pull+up+machine+negative+form&tbm=isch", sets:"3 × 8", desc:"Salta o usa la máquina para llegar arriba, baja lo más lento posible (4–5 seg).", tip:"El movimiento parte de los omóplatos. Progresa bajando la asistencia.", rest:"90 seg" },
+        { name:"Remo con mancuerna unilateral", url:"https://www.google.com/search?q=single+arm+dumbbell+row+form&tbm=isch", sets:"3 × 10–12 c/lado", desc:"Apoyo de una mano en la colchoneta, torso paralelo al suelo. Jala el codo hacia el techo.", tip:"El hombro del lado que jala no debe rotar. Rango completo siempre.", rest:"60 seg" },
+        { name:"Remo bilateral inclinado con mancuernas", url:"https://www.google.com/search?q=bent+over+dumbbell+row+both+arms+form&tbm=isch", sets:"3 × 10–12", desc:"Torso a 45°, ambas mancuernas cuelgan. Jala los codos hacia atrás simultáneamente.", tip:"Retrae los omóplatos al final. No uses el torso para impulsar.", rest:"60 seg" }
       ]},
-      { label: "Core — 3 min", exs: [
-        { name:"Plancha frontal", url:"https://www.google.com/search?q=plank+exercise+correct+form&tbm=isch", sets:"3 × 35 seg", desc:"Cuerpo recto, codos bajo los hombros, glúteos y abdomen activados, cabeza neutra.", tip:"Si 35 seg son muy fáciles, levanta una pierna o agrega toque de hombros." },
-        { name:"Plancha lateral", url:"https://www.google.com/search?q=side+plank+exercise+form&tbm=isch", sets:"2 × 30 seg c/lado", desc:"Codo bajo el hombro, cadera elevada, pies apilados o escalonados.", tip:"La cadera no debe caer. Si no llegas a 30 seg, haz la versión con rodilla apoyada." }
+      { label:"Bícep al final — fresco y con más carga", rest:"60 seg entre series", exs:[
+        { name:"Curl de bícep alternado", url:"https://www.google.com/search?q=dumbbell+alternating+bicep+curl+form&tbm=isch", sets:"3 × 10–12", desc:"Codo fijo al costado, gira la muñeca hacia afuera al final.", tip:"Baja lento 2 seg — la fase excéntrica es donde más trabaja el bícep.", rest:"60 seg" },
+        { name:"Curl de antebrazo (wrist curl)", url:"https://www.google.com/search?q=dumbbell+wrist+curl+forearm+form&tbm=isch", sets:"3 × 15", desc:"Antebrazo apoyado en el muslo, muñeca fuera de la rodilla. Sube y baja con la muñeca.", tip:"Peso ligero. Clave para el agarre en la bici.", rest:"45 seg" }
+      ]},
+      { label:"Core — 3 min", rest:null, exs:[
+        { name:"Plancha frontal", url:"https://www.google.com/search?q=plank+exercise+correct+form&tbm=isch", sets:"3 × 35 seg", desc:"Cuerpo recto, codos bajo los hombros, glúteos y abdomen activados.", tip:"Si 35 seg son fáciles, levanta una pierna o agrega toque de hombros.", rest:null },
+        { name:"Plancha lateral", url:"https://www.google.com/search?q=side+plank+exercise+form&tbm=isch", sets:"2 × 30 seg c/lado", desc:"Codo bajo el hombro, cadera elevada, pies apilados.", tip:"La cadera no debe caer.", rest:null }
       ]}
-    ]
-  },
-
-  L2: {
-    title: "Pull — Variante 2",
-    focus: "Espalda · Bícep · Antebrazo · Core · ~35 min",
-    blocks: [
-      { label: "Calentamiento — 4 min", exs: [
-        { name:"Superman isométrico", url:"https://www.google.com/search?q=superman+hold+exercise+form&tbm=isch", sets:"2 × 8", desc:"Boca abajo, levanta brazos y piernas del suelo y aguanta 2–3 seg.", tip:"Activa cadena posterior. Enfoca en glúteos y omóplatos." },
-        { name:"Retracción escapular", url:"https://www.google.com/search?q=scapular+retraction+exercise+form&tbm=isch", sets:"2 × 12", desc:"De pie o sentado, lleva los omóplatos hacia la columna como si quisieras aplastar un lápiz entre ellos.", tip:"Prepara los omóplatos para el trabajo de jalón. Fundamental para prevenir lesiones de hombro." }
+    ]},
+    L2:{ title:"Pull — Variante 2", focus:"Espalda · Bícep · Antebrazo · Core · ~35 min", blocks:[
+      { label:"Calentamiento — 4 min", rest:null, exs:[
+        { name:"Superman isométrico", url:"https://www.google.com/search?q=superman+hold+exercise+form&tbm=isch", sets:"2 × 8", desc:"Boca abajo, levanta brazos y piernas del suelo y aguanta 2–3 seg.", tip:"Activa cadena posterior. Enfoca en glúteos y omóplatos.", rest:null },
+        { name:"Retracción escapular", url:"https://www.google.com/search?q=scapular+retraction+exercise+form&tbm=isch", sets:"2 × 12", desc:"Lleva los omóplatos hacia la columna y aguanta 2 seg.", tip:"Prepara los omóplatos para el trabajo de jalón.", rest:null }
       ]},
-      { label: "Principal — 28 min", exs: [
-        { name:"Dominadas con agarre supino (chin-up asistido)", url:"https://www.google.com/search?q=assisted+chin+up+machine+supine+grip+form&tbm=isch", sets:"3 × 10", desc:"Agarre supino (palmas hacia ti), manos al ancho de hombros. Más activación de bícep que el agarre prono.", tip:"Alterna agarre prono (V1) y supino (V2) para trabajar la espalda desde ángulos distintos." },
-        { name:"Remo bilateral inclinado con mancuernas", url:"https://www.google.com/search?q=bent+over+dumbbell+row+both+arms+form&tbm=isch", sets:"3 × 12", desc:"Torso a 45°, ambas mancuernas cuelgan. Jala los codos hacia atrás simultáneamente.", tip:"Retrae los omóplatos al final. No uses el torso para impulsar." },
-        { name:"Curl martillo con mancuernas", url:"https://www.google.com/search?q=dumbbell+hammer+curl+form&tbm=isch", sets:"3 × 12", desc:"Agarre neutro (pulgares arriba), sube sin girar la muñeca. Codo fijo al costado.", tip:"Trabaja bícep braquial y braquiorradial — músculos del antebrazo que el curl normal no alcanza igual." },
-        { name:"Curl inverso con mancuernas (reverse curl)", url:"https://www.google.com/search?q=reverse+curl+dumbbell+forearm+form&tbm=isch", sets:"3 × 12", desc:"Agarre prono (palmas hacia abajo), sube las mancuernas manteniendo las muñecas neutrales.", tip:"Fortalece el extensor del antebrazo. Junto al wrist curl de V1 cubre el antebrazo completo." },
-        { name:"Face pull con mancuernas sobre fitball", url:"https://www.google.com/search?q=dumbbell+rear+delt+fly+form&tbm=isch", sets:"3 × 15", desc:"Pecho apoyado en el fitball inclinado, brazos cuelgan. Sube los codos hacia afuera (como un pájaro).", tip:"Trabaja el deltoides posterior y los romboides — músculos posturales clave para ciclistas." }
+      { label:"Principal — Espalda completa primero", rest:"90 seg entre series", exs:[
+        { name:"Dominadas con agarre supino (chin-up negativo)", url:"https://www.google.com/search?q=assisted+chin+up+machine+supine+grip+form&tbm=isch", sets:"3 × 8", desc:"Agarre supino (palmas hacia ti). Baja lento 4–5 seg.", tip:"Alterna agarre prono (V1) y supino (V2) para trabajar desde ángulos distintos.", rest:"90 seg" },
+        { name:"Remo bilateral inclinado con mancuernas", url:"https://www.google.com/search?q=bent+over+dumbbell+row+both+arms+form&tbm=isch", sets:"3 × 10–12", desc:"Torso a 45°, ambas mancuernas cuelgan. Jala los codos hacia atrás.", tip:"Retrae los omóplatos al final. No uses el torso.", rest:"60 seg" },
+        { name:"Face pull en fitball (rear delt fly)", url:"https://www.google.com/search?q=dumbbell+rear+delt+fly+form&tbm=isch", sets:"3 × 15", desc:"Pecho apoyado en el fitball inclinado, sube los codos hacia afuera como un pájaro.", tip:"Trabaja deltoides posterior y romboides — clave para ciclistas.", rest:"60 seg" }
       ]},
-      { label: "Core — 3 min", exs: [
-        { name:"Plancha con toque de hombro alterno", url:"https://www.google.com/search?q=plank+shoulder+tap+exercise+form&tbm=isch", sets:"3 × 20 total", desc:"En posición de plancha alta, toca el hombro opuesto alternando sin rotar las caderas.", tip:"Abre un poco los pies para más estabilidad. Las caderas deben quedarse quietas." },
-        { name:"Dead bug", url:"https://www.google.com/search?q=dead+bug+exercise+core+form&tbm=isch", sets:"3 × 10 c/lado", desc:"Boca arriba, brazos al techo, rodillas a 90°. Baja simultáneamente el brazo opuesto y la pierna opuesta sin despegar la espalda del suelo.", tip:"La espalda baja SIEMPRE pegada al suelo. Movimiento lento y controlado." }
+      { label:"Bícep al final", rest:"60 seg entre series", exs:[
+        { name:"Curl martillo con mancuernas", url:"https://www.google.com/search?q=dumbbell+hammer+curl+form&tbm=isch", sets:"3 × 10–12", desc:"Agarre neutro (pulgares arriba), sube sin girar la muñeca. Codo fijo al costado.", tip:"Trabaja bícep braquial y braquiorradial.", rest:"60 seg" },
+        { name:"Curl inverso con mancuernas (reverse curl)", url:"https://www.google.com/search?q=reverse+curl+dumbbell+forearm+form&tbm=isch", sets:"3 × 12", desc:"Agarre prono (palmas hacia abajo), sube las mancuernas manteniendo las muñecas neutrales.", tip:"Fortalece el extensor del antebrazo. Junto al wrist curl de V1 cubre el antebrazo completo.", rest:"45 seg" }
+      ]},
+      { label:"Core — 3 min", rest:null, exs:[
+        { name:"Plancha con toque de hombro alterno", url:"https://www.google.com/search?q=plank+shoulder+tap+exercise+form&tbm=isch", sets:"3 × 20 total", desc:"En plancha alta, toca el hombro opuesto sin rotar las caderas.", tip:"Abre un poco los pies para más estabilidad.", rest:null },
+        { name:"Dead bug", url:"https://www.google.com/search?q=dead+bug+exercise+core+form&tbm=isch", sets:"3 × 10 c/lado", desc:"Boca arriba, brazos al techo, rodillas a 90°. Baja brazo y pierna opuestos sin despegar la espalda.", tip:"La espalda baja SIEMPRE pegada al suelo.", rest:null }
       ]}
-    ]
-  },
-
-  PI1: {
-    title: "Pierna — Variante 1",
-    focus: "Cuádriceps · Femorales · Glúteo · Pantorrilla · ~35 min",
-    blocks: [
-      { label: "Calentamiento — 4 min", exs: [
-        { name:"Sentadilla con peso corporal", url:"https://www.google.com/search?q=bodyweight+squat+warmup+form&tbm=isch", sets:"2 × 15", desc:"Pies al ancho de hombros, talones en el suelo, rodillas siguen la dirección de los dedos.", tip:"Lento y controlado — activa cadera y rodilla antes de cargar." },
-        { name:"Hip hinge con peso corporal", url:"https://www.google.com/search?q=hip+hinge+bodyweight+form&tbm=isch", sets:"2 × 10", desc:"Rodillas levemente dobladas, inclina el torso empujando la cadera atrás manteniendo la espalda plana.", tip:"Activa femorales y prepara la cadena posterior para el RDL." }
+    ]},
+    PI1:{ title:"Pierna — Variante 1", focus:"Cuádriceps · Femorales · Glúteo · Pantorrilla · ~35 min", blocks:[
+      { label:"Calentamiento — 4 min", rest:null, exs:[
+        { name:"Sentadilla con peso corporal", url:"https://www.google.com/search?q=bodyweight+squat+warmup+form&tbm=isch", sets:"2 × 15", desc:"Pies al ancho de hombros, talones en el suelo, lento y controlado.", tip:"Baja 3 seg, sube normal. Solo activación.", rest:null },
+        { name:"Hip hinge con peso corporal", url:"https://www.google.com/search?q=hip+hinge+bodyweight+form&tbm=isch", sets:"2 × 10", desc:"Rodillas levemente dobladas, inclina el torso empujando la cadera atrás con espalda plana.", tip:"Activa femorales y prepara la cadena posterior.", rest:null }
       ]},
-      { label: "Principal — 28 min", exs: [
-        { name:"Sentadilla Goblet con mancuerna", url:"https://www.google.com/search?q=goblet+squat+dumbbell+form&tbm=isch", sets:"4 × 12", desc:"Mancuerna vertical al pecho, codos apuntando abajo. Baja profundo manteniendo el torso vertical.", tip:"Talones en el suelo siempre. Si se levantan, abre un poco más los pies." },
-        { name:"RDL con mancuernas", url:"https://www.google.com/search?q=romanian+deadlift+dumbbell+form&tbm=isch", sets:"3 × 12", desc:"Rodillas levemente dobladas y fijas, baja las mancuernas por las piernas empujando la cadera atrás hasta sentir tensión en femorales.", tip:"Espalda recta es lo más importante. Si la pierdes, estás bajando demasiado. Clave para complementar la bici." },
-        { name:"Zancadas alternas con mancuernas", url:"https://www.google.com/search?q=dumbbell+alternating+lunges+form&tbm=isch", sets:"3 × 10 c/lado", desc:"Paso largo al frente, rodilla trasera baja sin tocar el suelo, torso erguido.", tip:"La rodilla delantera no sobrepasa la punta del pie. Peso en el talón delantero al subir." },
-        { name:"Glute bridge con mancuerna en cadera", url:"https://www.google.com/search?q=dumbbell+glute+bridge+form&tbm=isch", sets:"3 × 15", desc:"Boca arriba, pies apoyados, mancuerna en la cadera. Empuja la cadera hacia el techo y pausa 1 seg arriba.", tip:"Aprieta el glúteo conscientemente arriba. No uses la zona lumbar para empujar." }
+      { label:"Principal", rest:"90 seg en compuestos · 60 seg en aislamientos", exs:[
+        { name:"Sentadilla Goblet con mancuerna", url:"https://www.google.com/search?q=goblet+squat+dumbbell+form&tbm=isch", sets:"4 × 10–12", desc:"Mancuerna vertical al pecho, baja profundo manteniendo el torso vertical.", tip:"Talones en el suelo siempre. Si se levantan, abre más los pies.", rest:"90 seg" },
+        { name:"RDL con mancuernas", url:"https://www.google.com/search?q=romanian+deadlift+dumbbell+form&tbm=isch", sets:"3 × 10–12", desc:"Rodillas levemente dobladas y fijas, baja empujando la cadera atrás hasta sentir tensión en femorales.", tip:"Espalda recta es lo más importante. Si la pierdes, estás bajando demasiado.", rest:"90 seg" },
+        { name:"Zancadas alternas con mancuernas", url:"https://www.google.com/search?q=dumbbell+alternating+lunges+form&tbm=isch", sets:"3 × 10 c/lado", desc:"Paso largo al frente, rodilla trasera baja, torso erguido.", tip:"La rodilla delantera no sobrepasa la punta del pie.", rest:"60 seg" },
+        { name:"Glute bridge con mancuerna en cadera", url:"https://www.google.com/search?q=dumbbell+glute+bridge+form&tbm=isch", sets:"3 × 12", desc:"Boca arriba, mancuerna en la cadera. Empuja la cadera hacia el techo y pausa 1 seg.", tip:"Aprieta el glúteo conscientemente arriba. No uses la zona lumbar.", rest:"60 seg" }
       ]},
-      { label: "Finisher — 3 min", exs: [
-        { name:"Elevación de pantorrillas de pie", url:"https://www.google.com/search?q=standing+calf+raise+dumbbell+form&tbm=isch", sets:"4 × 20", desc:"De pie con mancuernas, sube en punta de pies lo más alto posible y baja lento.", tip:"Músculo muy resistente — necesita mucho volumen. Critico para ciclistas que casi nunca lo entrenan." }
+      { label:"Finisher", rest:null, exs:[
+        { name:"Elevación de pantorrillas de pie", url:"https://www.google.com/search?q=standing+calf+raise+dumbbell+form&tbm=isch", sets:"4 × 20", desc:"De pie con mancuernas, sube en punta de pies lo más alto posible y baja lento.", tip:"Músculo muy resistente — necesita mucho volumen. Crítico para ciclistas.", rest:null }
       ]}
-    ]
-  },
-
-  PI2: {
-    title: "Pierna — Variante 2",
-    focus: "Glúteo · Femorales · Unilateral · Pantorrilla · ~35 min",
-    blocks: [
-      { label: "Calentamiento — 4 min", exs: [
-        { name:"Sentadilla con peso corporal", url:"https://www.google.com/search?q=bodyweight+squat+warmup+form&tbm=isch", sets:"2 × 12", desc:"Lento y controlado, activando cadera y rodilla.", tip:"Baja 3 seg, sube normal. Solo activación." },
-        { name:"Glute bridge con peso corporal", url:"https://www.google.com/search?q=bodyweight+glute+bridge+form&tbm=isch", sets:"2 × 15", desc:"Boca arriba, pies apoyados. Empuja la cadera hacia el techo.", tip:"Activa el glúteo antes de los ejercicios pesados." }
+    ]},
+    PI2:{ title:"Pierna — Variante 2", focus:"Glúteo · Femorales · Unilateral · ~35 min", blocks:[
+      { label:"Calentamiento — 4 min", rest:null, exs:[
+        { name:"Sentadilla con peso corporal", url:"https://www.google.com/search?q=bodyweight+squat+warmup+form&tbm=isch", sets:"2 × 12", desc:"Lento y controlado, activando cadera y rodilla.", tip:"Baja 3 seg, sube normal.", rest:null },
+        { name:"Glute bridge con peso corporal", url:"https://www.google.com/search?q=bodyweight+glute+bridge+form&tbm=isch", sets:"2 × 15", desc:"Boca arriba, pies apoyados. Empuja la cadera hacia el techo.", tip:"Activa el glúteo antes de los ejercicios pesados.", rest:null }
       ]},
-      { label: "Principal — 28 min", exs: [
-        { name:"Bulgarian split squat en step", url:"https://www.google.com/search?q=bulgarian+split+squat+bench+form&tbm=isch", sets:"3 × 8 c/lado", desc:"Pie trasero sobre el step, pie delantero adelantado. Baja lento controlando la rodilla delantera.", tip:"Primera vez sin peso. Trabaja glúteo y femoral unilateralmente — el mejor ejercicio para ciclistas." },
-        { name:"Sentadilla sumo con mancuerna", url:"https://www.google.com/search?q=sumo+squat+dumbbell+form&tbm=isch", sets:"3 × 12", desc:"Pies más anchos que los hombros con punta de pies hacia afuera, mancuerna colgando al centro. Baja profundo.", tip:"Más activación de aductores y glúteo interno que la sentadilla normal." },
-        { name:"Hip thrust con mancuerna (en step)", url:"https://www.google.com/search?q=dumbbell+hip+thrust+bench+form&tbm=isch", sets:"3 × 12", desc:"Espalda apoyada en el step, mancuerna en la cadera. Empuja fuerte hacia arriba, pausa 1 seg.", tip:"Más rango que el glute bridge — el step permite bajar más la cadera. El mejor ejercicio para glúteo." },
-        { name:"Step-up con mancuernas", url:"https://www.google.com/search?q=dumbbell+step+up+exercise+form&tbm=isch", sets:"3 × 10 c/lado", desc:"Sube al step con una pierna, lleva la rodilla contraria hacia arriba, baja controlado.", tip:"No te impulses con la pierna de abajo — todo el trabajo lo hace la pierna de arriba." }
+      { label:"Principal", rest:"90 seg en compuestos · 60 seg en aislamientos", exs:[
+        { name:"Bulgarian split squat en step", url:"https://www.google.com/search?q=bulgarian+split+squat+bench+form&tbm=isch", sets:"3 × 8 c/lado", desc:"Pie trasero sobre el step, pie delantero adelantado. Baja lento controlando la rodilla delantera.", tip:"Primera vez sin peso. El mejor ejercicio para ciclistas.", rest:"90 seg" },
+        { name:"Sentadilla sumo con mancuerna", url:"https://www.google.com/search?q=sumo+squat+dumbbell+form&tbm=isch", sets:"3 × 10–12", desc:"Pies más anchos que los hombros con punta hacia afuera, mancuerna al centro. Baja profundo.", tip:"Más activación de aductores y glúteo interno que la sentadilla normal.", rest:"90 seg" },
+        { name:"Hip thrust con mancuerna (en step)", url:"https://www.google.com/search?q=dumbbell+hip+thrust+bench+form&tbm=isch", sets:"3 × 12", desc:"Espalda apoyada en el step, mancuerna en la cadera. Empuja fuerte hacia arriba, pausa 1 seg.", tip:"El mejor ejercicio para glúteo. Más rango que el glute bridge.", rest:"60 seg" },
+        { name:"Step-up con mancuernas", url:"https://www.google.com/search?q=dumbbell+step+up+exercise+form&tbm=isch", sets:"3 × 10 c/lado", desc:"Sube al step con una pierna, lleva la rodilla contraria hacia arriba, baja controlado.", tip:"No te impulses con la pierna de abajo — todo el trabajo lo hace la pierna de arriba.", rest:"60 seg" }
       ]},
-      { label: "Finisher — 3 min", exs: [
-        { name:"Elevación de pantorrillas de pie", url:"https://www.google.com/search?q=standing+calf+raise+dumbbell+form&tbm=isch", sets:"4 × 20", desc:"De pie con mancuernas, sube en punta de pies lo más alto posible y baja lento controlado.", tip:"Baja despacio para trabajar el excéntrico — ahí está el estímulo. Crítico para ciclistas." }
+      { label:"Finisher", rest:null, exs:[
+        { name:"Elevación de pantorrillas de pie", url:"https://www.google.com/search?q=standing+calf+raise+dumbbell+form&tbm=isch", sets:"4 × 20", desc:"De pie con mancuernas, sube en punta de pies lo más alto posible, baja lento controlado.", tip:"Baja despacio para trabajar el excéntrico.", rest:null }
       ]}
-    ]
-  },
-
-  FA: {
-    title: "Full Body — Opción A",
-    focus: "Push + Pierna · Pecho · Hombro · Trícep · Cuádriceps · Glúteo · ~35 min",
-    blocks: [
-      { label: "Calentamiento — 4 min", exs: [
-        { name:"Sentadilla con peso corporal", url:"https://www.google.com/search?q=bodyweight+squat+exercise+form&tbm=isch", sets:"2 × 15", desc:"Pies al ancho de hombros, talones en el suelo, rodillas siguen la dirección de los dedos.", tip:"Baja lento 2–3 seg, sube explosivo." },
-        { name:"Rotación de hombros + movilidad torácica", url:"https://www.google.com/search?q=shoulder+circles+thoracic+rotation+warmup&tbm=isch", sets:"1 × 10 c/dir", desc:"Círculos amplios de hombro y rotación del torso con brazos extendidos.", tip:"Movilidad pura — suave y amplio." }
+    ]},
+    FA:{ title:"Full Body — Opción A", focus:"Push + Pierna · ~35 min", blocks:[
+      { label:"Calentamiento — 4 min", rest:null, exs:[
+        { name:"Sentadilla con peso corporal", url:"https://www.google.com/search?q=bodyweight+squat+exercise+form&tbm=isch", sets:"2 × 15", desc:"Pies al ancho de hombros, talones en el suelo.", tip:"Baja lento 2–3 seg, sube explosivo.", rest:null },
+        { name:"Rotación de hombros + movilidad torácica", url:"https://www.google.com/search?q=shoulder+circles+thoracic+rotation+warmup&tbm=isch", sets:"1 × 10 c/dir", desc:"Círculos amplios de hombro y rotación del torso.", tip:"Movilidad pura.", rest:null }
       ]},
-      { label: "Principal — 28 min", exs: [
-        { name:"Push-up", url:"https://www.google.com/search?q=push+up+correct+form&tbm=isch", sets:"4 × 12–15", desc:"Manos al ancho de hombros, codos a ~45°, cuerpo recto. Pecho casi toca el suelo.", tip:"Baja 2 seg, sube explosivo. Pies en step para más carga." },
-        { name:"Sentadilla Goblet con mancuerna", url:"https://www.google.com/search?q=goblet+squat+dumbbell+form&tbm=isch", sets:"3 × 12", desc:"Mancuerna vertical al pecho, codos abajo. Baja profundo con torso vertical.", tip:"Talones en el suelo siempre." },
-        { name:"Press de hombro con mancuernas", url:"https://www.google.com/search?q=dumbbell+shoulder+press+form&tbm=isch", sets:"3 × 12", desc:"Sentado o de pie, mancuernas a la altura de las orejas, empuja sin arquear la espalda.", tip:"Abdomen activado durante todo el movimiento." },
-        { name:"Zancadas alternas con mancuernas", url:"https://www.google.com/search?q=dumbbell+alternating+lunges+form&tbm=isch", sets:"3 × 10 c/lado", desc:"Paso largo al frente, rodilla trasera baja, torso erguido.", tip:"Rodilla delantera no sobrepasa la punta del pie." },
-        { name:"Elevaciones laterales", url:"https://www.google.com/search?q=dumbbell+lateral+raise+form&tbm=isch", sets:"3 × 15", desc:"Codos levemente doblados, sube hasta la horizontal, baja controlado.", tip:"Peso ligero y forma perfecta." },
-        { name:"Glute bridge con mancuerna en cadera", url:"https://www.google.com/search?q=dumbbell+glute+bridge+form&tbm=isch", sets:"3 × 15", desc:"Boca arriba, mancuerna en la cadera. Empuja hacia el techo y pausa 1 seg arriba.", tip:"Aprieta el glúteo arriba. No uses la zona lumbar." }
+      { label:"Principal", rest:"90 seg en compuestos · 60 seg en aislamientos", exs:[
+        { name:"Push-up", url:"https://www.google.com/search?q=push+up+correct+form&tbm=isch", sets:"4 × 12–15", desc:"Manos al ancho de hombros, codos a ~45°, cuerpo recto. Pecho casi toca el suelo.", tip:"Pies en step para más carga.", rest:"90 seg" },
+        { name:"Sentadilla Goblet con mancuerna", url:"https://www.google.com/search?q=goblet+squat+dumbbell+form&tbm=isch", sets:"3 × 12", desc:"Mancuerna vertical al pecho, baja profundo con torso vertical.", tip:"Talones en el suelo siempre.", rest:"90 seg" },
+        { name:"Press de hombro con mancuernas", url:"https://www.google.com/search?q=dumbbell+shoulder+press+form&tbm=isch", sets:"3 × 12", desc:"Sentado o de pie, empuja sin arquear la espalda.", tip:"Abdomen activado durante todo el movimiento.", rest:"60 seg" },
+        { name:"Zancadas alternas con mancuernas", url:"https://www.google.com/search?q=dumbbell+alternating+lunges+form&tbm=isch", sets:"3 × 10 c/lado", desc:"Paso largo al frente, rodilla trasera baja, torso erguido.", tip:"Rodilla delantera no sobrepasa la punta del pie.", rest:"60 seg" },
+        { name:"Glute bridge con mancuerna", url:"https://www.google.com/search?q=dumbbell+glute+bridge+form&tbm=isch", sets:"3 × 12", desc:"Boca arriba, mancuerna en la cadera. Empuja hacia el techo y pausa 1 seg.", tip:"Aprieta el glúteo arriba. No uses la zona lumbar.", rest:"60 seg" }
       ]},
-      { label: "Finisher — 3 min", exs: [
-        { name:"Fondos en máquina (dips)", url:"https://www.google.com/search?q=assisted+dips+machine+form&tbm=isch", sets:"3 × 12", desc:"Torso recto, codos atrás. Baja a 90°, sube sin bloquear.", tip:"Progresa bajando la asistencia cada semana." }
+      { label:"Finisher — Trícep", rest:"60 seg", exs:[
+        { name:"Fondos en máquina (dips)", url:"https://www.google.com/search?q=assisted+dips+machine+form&tbm=isch", sets:"3 × 12", desc:"Torso recto, codos atrás. Baja a 90°, sube sin bloquear.", tip:"Progresa bajando la asistencia cada semana.", rest:"60 seg" }
       ]}
-    ]
-  },
-
-  FB: {
-    title: "Full Body — Opción B",
-    focus: "Pull + Pierna · Espalda · Bícep · Femorales · Glúteo · Core · ~35 min",
-    blocks: [
-      { label: "Calentamiento — 4 min", exs: [
-        { name:"Hip hinge con peso corporal", url:"https://www.google.com/search?q=hip+hinge+bodyweight+form&tbm=isch", sets:"2 × 12", desc:"Rodillas levemente dobladas, inclina el torso empujando la cadera atrás con espalda plana.", tip:"Activa femorales y prepara el RDL." },
-        { name:"Superman isométrico", url:"https://www.google.com/search?q=superman+hold+exercise+form&tbm=isch", sets:"2 × 8", desc:"Boca abajo, levanta brazos y piernas del suelo y aguanta 2–3 seg.", tip:"Activa la cadena posterior completa." }
+    ]},
+    FB:{ title:"Full Body — Opción B", focus:"Pull + Pierna · ~35 min", blocks:[
+      { label:"Calentamiento — 4 min", rest:null, exs:[
+        { name:"Hip hinge con peso corporal", url:"https://www.google.com/search?q=hip+hinge+bodyweight+form&tbm=isch", sets:"2 × 12", desc:"Rodillas levemente dobladas, inclina el torso empujando la cadera atrás con espalda plana.", tip:"Activa femorales y prepara la cadena posterior.", rest:null },
+        { name:"Superman isométrico", url:"https://www.google.com/search?q=superman+hold+exercise+form&tbm=isch", sets:"2 × 8", desc:"Boca abajo, levanta brazos y piernas del suelo y aguanta 2–3 seg.", tip:"Activa la cadena posterior completa.", rest:null }
       ]},
-      { label: "Principal — 28 min", exs: [
-        { name:"Dominadas asistidas en máquina", url:"https://www.google.com/search?q=assisted+pull+up+machine+form&tbm=isch", sets:"3 × 10", desc:"Agarre prono, manos más anchas que los hombros. Jala los codos hacia abajo y atrás.", tip:"El movimiento parte de los omóplatos, no de los bíceps." },
-        { name:"RDL con mancuernas", url:"https://www.google.com/search?q=romanian+deadlift+dumbbell+form&tbm=isch", sets:"3 × 12", desc:"Rodillas levemente dobladas y fijas, baja empujando la cadera atrás hasta sentir tensión en femorales.", tip:"Espalda recta siempre. Excelente para complementar la bici." },
-        { name:"Curl de bícep alternado", url:"https://www.google.com/search?q=dumbbell+alternating+bicep+curl+form&tbm=isch", sets:"3 × 12", desc:"Codo fijo al costado, gira la muñeca hacia afuera al final. Sin balancear el torso.", tip:"Baja lento 2 seg — ahí es donde más trabaja el bícep." },
-        { name:"Bulgarian split squat en step", url:"https://www.google.com/search?q=bulgarian+split+squat+bench+form&tbm=isch", sets:"3 × 8 c/lado", desc:"Pie trasero sobre el step. Baja lento controlando la rodilla delantera.", tip:"Primera semana sin peso. El mejor ejercicio para ciclistas." },
-        { name:"Remo con mancuerna unilateral", url:"https://www.google.com/search?q=single+arm+dumbbell+row+form&tbm=isch", sets:"3 × 12 c/lado", desc:"Apoyo en colchoneta, torso paralelo al suelo. Jala el codo hacia el techo.", tip:"Hombro del lado que jala no debe rotar. Rango completo siempre." }
+      { label:"Principal — Espalda primero, bícep al final", rest:"90 seg en compuestos · 60 seg en aislamientos", exs:[
+        { name:"Dominadas negativas", url:"https://www.google.com/search?q=assisted+pull+up+machine+form&tbm=isch", sets:"3 × 8", desc:"Salta para llegar arriba, baja lo más lento posible (4–5 seg).", tip:"El movimiento parte de los omóplatos, no de los bíceps.", rest:"90 seg" },
+        { name:"RDL con mancuernas", url:"https://www.google.com/search?q=romanian+deadlift+dumbbell+form&tbm=isch", sets:"3 × 10–12", desc:"Rodillas levemente dobladas y fijas, baja empujando la cadera atrás hasta sentir tensión en femorales.", tip:"Espalda recta siempre.", rest:"90 seg" },
+        { name:"Bulgarian split squat en step", url:"https://www.google.com/search?q=bulgarian+split+squat+bench+form&tbm=isch", sets:"3 × 8 c/lado", desc:"Pie trasero sobre el step. Baja lento controlando la rodilla delantera.", tip:"Primera semana sin peso.", rest:"90 seg" },
+        { name:"Remo con mancuerna unilateral", url:"https://www.google.com/search?q=single+arm+dumbbell+row+form&tbm=isch", sets:"3 × 10–12 c/lado", desc:"Apoyo en colchoneta, torso paralelo al suelo. Jala el codo hacia el techo.", tip:"Hombro del lado que jala no debe rotar.", rest:"60 seg" },
+        { name:"Curl de bícep alternado", url:"https://www.google.com/search?q=dumbbell+alternating+bicep+curl+form&tbm=isch", sets:"3 × 10–12", desc:"Codo fijo al costado, gira la muñeca hacia afuera al final.", tip:"Baja lento 2 seg — ahí es donde más trabaja el bícep.", rest:"60 seg" }
       ]},
-      { label: "Core — 3 min", exs: [
-        { name:"Plancha frontal", url:"https://www.google.com/search?q=plank+exercise+correct+form&tbm=isch", sets:"3 × 35 seg", desc:"Cuerpo recto, codos bajo los hombros, glúteos y abdomen activados.", tip:"Si 35 seg son fáciles, levanta una pierna." },
-        { name:"Plancha lateral", url:"https://www.google.com/search?q=side+plank+exercise+form&tbm=isch", sets:"2 × 30 seg c/lado", desc:"Codo bajo el hombro, cadera elevada, pies apilados.", tip:"La cadera no debe caer. Con rodilla si no llegas a 30 seg." }
+      { label:"Core — 3 min", rest:null, exs:[
+        { name:"Plancha frontal", url:"https://www.google.com/search?q=plank+exercise+correct+form&tbm=isch", sets:"3 × 35 seg", desc:"Cuerpo recto, codos bajo los hombros, glúteos y abdomen activados.", tip:"Si 35 seg son fáciles, levanta una pierna.", rest:null },
+        { name:"Plancha lateral", url:"https://www.google.com/search?q=side+plank+exercise+form&tbm=isch", sets:"2 × 30 seg c/lado", desc:"Codo bajo el hombro, cadera elevada, pies apilados.", tip:"La cadera no debe caer.", rest:null }
       ]}
-    ]
-  },
-
-  FC: {
-    title: "Full Body — Opción C",
-    focus: "Circuito completo · 4 rondas · 60 seg descanso entre rondas · ~30 min",
-    blocks: [
-      { label: "Circuito — 4 rondas", exs: [
-        { name:"Push-up", url:"https://www.google.com/search?q=push+up+correct+form&tbm=isch", sets:"× 15", desc:"Manos al ancho de hombros, codos a 45°, cuerpo recto. Pecho casi toca el suelo.", tip:"Pies en el step para más carga si se siente fácil." },
-        { name:"Sentadilla Goblet", url:"https://www.google.com/search?q=goblet+squat+dumbbell+form&tbm=isch", sets:"× 15", desc:"Mancuerna al pecho, profundidad completa, torso vertical.", tip:"Talones en el suelo durante todo el movimiento." },
-        { name:"Remo unilateral con mancuerna", url:"https://www.google.com/search?q=single+arm+dumbbell+row+form&tbm=isch", sets:"× 8 c/lado", desc:"Apoyo en colchoneta, codo al techo, rango completo.", tip:"Cambia de lado sin descanso entre los 8 reps." },
-        { name:"Zancadas alternas con mancuernas", url:"https://www.google.com/search?q=dumbbell+alternating+lunges+form&tbm=isch", sets:"× 10 c/lado", desc:"Paso largo, rodilla trasera baja, torso erguido.", tip:"Mantén el peso en el talón delantero al subir." },
-        { name:"Press de hombro con mancuernas", url:"https://www.google.com/search?q=dumbbell+shoulder+press+standing+form&tbm=isch", sets:"× 12", desc:"Empuja hacia arriba sin arquear la espalda baja.", tip:"Exhala al subir, inhala al bajar." },
-        { name:"Glute bridge con mancuerna", url:"https://www.google.com/search?q=dumbbell+glute+bridge+form&tbm=isch", sets:"× 15", desc:"Cadera al techo, pausa 1 seg arriba, glúteo apretado.", tip:"No des rebote — baja controlado." },
-        { name:"Plancha + toque de hombro alterno", url:"https://www.google.com/search?q=plank+shoulder+tap+exercise+form&tbm=isch", sets:"× 20 total", desc:"En posición de plancha alta, toca el hombro opuesto sin rotar las caderas.", tip:"Abre un poco los pies para más estabilidad." }
+    ]},
+    FC:{ title:"Full Body — Opción C", focus:"Circuito completo · 4 rondas · 60 seg descanso entre rondas · ~30 min", blocks:[
+      { label:"Circuito — 4 rondas", rest:"60 seg entre rondas", exs:[
+        { name:"Push-up", url:"https://www.google.com/search?q=push+up+correct+form&tbm=isch", sets:"× 15", desc:"Manos al ancho de hombros, codos a 45°, cuerpo recto.", tip:"Pies en el step para más carga.", rest:null },
+        { name:"Sentadilla Goblet", url:"https://www.google.com/search?q=goblet+squat+dumbbell+form&tbm=isch", sets:"× 15", desc:"Mancuerna al pecho, profundidad completa, torso vertical.", tip:"Talones en el suelo durante todo el movimiento.", rest:null },
+        { name:"Remo unilateral con mancuerna", url:"https://www.google.com/search?q=single+arm+dumbbell+row+form&tbm=isch", sets:"× 8 c/lado", desc:"Apoyo en colchoneta, codo al techo, rango completo.", tip:"Cambia de lado sin descanso.", rest:null },
+        { name:"Zancadas alternas con mancuernas", url:"https://www.google.com/search?q=dumbbell+alternating+lunges+form&tbm=isch", sets:"× 10 c/lado", desc:"Paso largo, rodilla trasera baja, torso erguido.", tip:"Mantén el peso en el talón delantero al subir.", rest:null },
+        { name:"Press de hombro con mancuernas", url:"https://www.google.com/search?q=dumbbell+shoulder+press+standing+form&tbm=isch", sets:"× 12", desc:"Empuja hacia arriba sin arquear la espalda baja.", tip:"Exhala al subir, inhala al bajar.", rest:null },
+        { name:"Glute bridge con mancuerna", url:"https://www.google.com/search?q=dumbbell+glute+bridge+form&tbm=isch", sets:"× 15", desc:"Cadera al techo, pausa 1 seg arriba, glúteo apretado.", tip:"No des rebote — baja controlado.", rest:null },
+        { name:"Plancha + toque de hombro alterno", url:"https://www.google.com/search?q=plank+shoulder+tap+exercise+form&tbm=isch", sets:"× 20 total", desc:"En plancha alta, toca el hombro opuesto sin rotar las caderas.", tip:"Abre un poco los pies para más estabilidad.", rest:null }
       ]}
-    ]
+    ]}
   }
-
 };
 
+// ─── GYM EXTERNO ─────────────────────────────────────────────────
+const EXTERNO = {
+  sections: [
+    { label:"Pecho + Trícep", cards:[
+      { id:"E_PT1", icon:"push", title:"Pecho + Trícep — V1", badge:"V1", sub:"Press banca · Inclinado mancuerna · Cable · Trícep polea", tags:[["push","Pecho"],["push","Trícep"]], dur:"~50 min", when:"Ayer hiciste Espalda/Bícep o Pierna. Deja 48h desde la última sesión de pecho." },
+      { id:"E_PT2", icon:"push", title:"Pecho + Trícep — V2", badge:"V2", sub:"Press inclinado barra · Pec deck · Fondos · Cable trícep", tags:[["push","Pecho superior"],["push","Trícep"]], dur:"~50 min", when:"Ya hiciste V1 la sesión anterior. Más énfasis en pecho superior e inclinado con barra." }
+    ]},
+    { label:"Espalda + Bícep", cards:[
+      { id:"E_EB1", icon:"pull", title:"Espalda + Bícep — V1", badge:"V1", sub:"Jalón · Remo barra · Remo máquina · Curl barra", tags:[["pull","Espalda"],["pull","Bícep"]], dur:"~50 min", when:"Ayer hiciste Pecho/Trícep o Pierna. La espalda siempre antes del bícep." },
+      { id:"E_EB2", icon:"pull", title:"Espalda + Bícep — V2", badge:"V2", sub:"Dominadas · Remo máquina · Cable · Curl inclinado", tags:[["pull","Espalda"],["pull","Bícep"]], dur:"~50 min", when:"Ya hiciste V1 la sesión anterior. Más énfasis en dominadas y trabajo con cable." }
+    ]},
+    { label:"Hombro + Core", cards:[
+      { id:"E_HC1", icon:"push", title:"Hombro + Core — V1", badge:"V1", sub:"Press militar barra · Laterales · Pájaros · Core", tags:[["push","Hombro anterior"],["push","Hombro lateral"],["push","Hombro posterior"],["core","Core"]], dur:"~45 min", when:"Ayer hiciste Espalda o Pierna. Evita si ayer hiciste pecho — el hombro ya viene fatigado." },
+      { id:"E_HC2", icon:"push", title:"Hombro + Core — V2", badge:"V2", sub:"Press mancuerna · Laterales cable · Face pull · Core", tags:[["push","Hombro 360°"],["core","Core"]], dur:"~45 min", when:"Ya hiciste V1 la sesión anterior. Más trabajo en cable y deltoides posterior." }
+    ]},
+    { label:"Pierna", cards:[
+      { id:"E_PI1", icon:"legs", title:"Pierna — V1", badge:"V1", sub:"Sentadilla barra · Prensa · Curl femoral · Pantorrilla", tags:[["legs","Cuádriceps"],["legs","Femorales"],["legs","Glúteo"],["legs","Pantorrilla"]], dur:"~55 min", when:"Deja al menos 2 días desde la última sesión de pierna. Evita el día antes de bici larga." },
+      { id:"E_PI2", icon:"legs", title:"Pierna — V2", badge:"V2", sub:"RDL máquina Smith · Hip thrust barra · Prensa · Extensión", tags:[["legs","Femorales"],["legs","Glúteo"],["legs","Cuádriceps"]], dur:"~55 min", when:"Ya hiciste V1 la sesión anterior. Más énfasis en femorales y glúteo — ideal para ciclistas." }
+    ]}
+  ],
+  routines: {
+    E_PT1:{ title:"Pecho + Trícep — V1", focus:"Pecho · Trícep · ~50 min · Compuestos primero, trícep al final", blocks:[
+      { label:"Calentamiento — 5 min", rest:null, exs:[
+        { name:"Rotación de hombros + movilidad torácica", url:"https://www.google.com/search?q=shoulder+circles+thoracic+rotation+warmup&tbm=isch", sets:"2 × 10", desc:"Círculos amplios de hombro y rotación del torso. Activa la articulación antes de cargar.", tip:"Nunca saltes el calentamiento en pecho — el hombro es la articulación más vulnerable.", rest:null },
+        { name:"Press banca con barra (solo barra)", url:"https://www.google.com/search?q=barbell+bench+press+warmup+form&tbm=isch", sets:"2 × 15", desc:"Sin discos o muy poco peso. Activa el patrón de empuje antes de cargar.", tip:"Este set de activación es obligatorio antes de meter peso real.", rest:null }
+      ]},
+      { label:"Pecho — compuestos y aislamiento completo", rest:"90 seg en compuestos · 60 seg en aislamiento", exs:[
+        { name:"Press banca con barra", url:"https://www.google.com/search?q=barbell+bench+press+correct+form&tbm=isch", sets:"4 × 6–8", desc:"Agarre ligeramente más ancho que los hombros, baja la barra al pecho (línea de los pezones), codos a 45–75°.", tip:"El ejercicio más importante del día. Anota el peso siempre — la progresión aquí es clave.", rest:"90 seg" },
+        { name:"Press inclinado con mancuernas", url:"https://www.google.com/search?q=dumbbell+incline+press+form&tbm=isch", sets:"3 × 8–10", desc:"Banco a 30–45°. Mancuernas a la altura del pecho, empuja hacia arriba y levemente al centro.", tip:"Activa más pecho superior. Baja el peso respecto al press banca.", rest:"90 seg" },
+        { name:"Aperturas en cable (polea media)", url:"https://www.google.com/search?q=cable+chest+fly+middle+form&tbm=isch", sets:"3 × 12", desc:"Poleas a la altura del pecho, un paso adelante. Une las manos al frente con codos levemente doblados.", tip:"Aislamiento puro de pecho. Peso ligero, contracción lenta. Siente el pecho en cada rep.", rest:"60 seg" }
+      ]},
+      { label:"Trícep al final — fresco y con más carga", rest:"60 seg entre series", exs:[
+        { name:"Extensión de trícep en polea alta (pushdown)", url:"https://www.google.com/search?q=tricep+pushdown+cable+rope+form&tbm=isch", sets:"4 × 10–12", desc:"Agarra la cuerda o barra recta. Codos fijos a los costados, extiende hacia abajo hasta bloquear.", tip:"Los codos no deben moverse. Solo el antebrazo se mueve. Aprieta el trícep al final.", rest:"60 seg" },
+        { name:"Press francés con barra Z", url:"https://www.google.com/search?q=skull+crusher+ez+bar+form&tbm=isch", sets:"3 × 10–12", desc:"Acostado en banco, barra Z sobre la frente. Baja hacia la frente doblando los codos, extiende hacia arriba.", tip:"Los codos apuntan al techo durante todo el movimiento. No los dejes abrirse.", rest:"60 seg" }
+      ]}
+    ]},
+    E_PT2:{ title:"Pecho + Trícep — V2", focus:"Pecho superior · Trícep · ~50 min · Compuestos primero, trícep al final", blocks:[
+      { label:"Calentamiento — 5 min", rest:null, exs:[
+        { name:"Rotación de hombros + movilidad torácica", url:"https://www.google.com/search?q=shoulder+circles+thoracic+rotation+warmup&tbm=isch", sets:"2 × 10", desc:"Círculos amplios de hombro y rotación del torso.", tip:"Siempre obligatorio antes de pecho.", rest:null },
+        { name:"Push-up suave", url:"https://www.google.com/search?q=push+up+warmup+form&tbm=isch", sets:"1 × 15", desc:"15 reps lentas para activar el patrón de empuje.", tip:"Solo activación.", rest:null }
+      ]},
+      { label:"Pecho — énfasis en pecho superior", rest:"90 seg en compuestos · 60 seg en aislamiento", exs:[
+        { name:"Press inclinado con barra", url:"https://www.google.com/search?q=barbell+incline+bench+press+form&tbm=isch", sets:"4 × 6–8", desc:"Banco a 30–45°. Agarre similar al press plano. Baja la barra a la parte superior del pecho.", tip:"El compuesto principal de V2. Más énfasis en pecho superior y hombro anterior. Anota el peso.", rest:"90 seg" },
+        { name:"Press banca con mancuernas", url:"https://www.google.com/search?q=dumbbell+bench+press+form&tbm=isch", sets:"3 × 8–10", desc:"Mancuernas a los lados del pecho, empuja hacia arriba. Mayor rango que la barra.", tip:"Al final las mancuernas no se tocan — mantén tensión en el pecho.", rest:"90 seg" },
+        { name:"Aperturas en máquina (pec deck)", url:"https://www.google.com/search?q=pec+deck+machine+chest+fly+form&tbm=isch", sets:"3 × 12", desc:"Espalda apoyada, codos en los apoyos. Une los brazos al frente apretando el pecho.", tip:"Pausa 1 seg al cerrar. La máquina mantiene tensión constante que las mancuernas no logran.", rest:"60 seg" }
+      ]},
+      { label:"Trícep al final — fresco y con más carga", rest:"60 seg entre series", exs:[
+        { name:"Fondos (dips) con peso corporal", url:"https://www.google.com/search?q=weighted+dips+tricep+form&tbm=isch", sets:"4 × 8–10", desc:"Torso recto y vertical para más trícep. Baja a 90° y sube sin bloquear.", tip:"Si son fáciles con peso corporal, agrega lastre con mochila o cinturón.", rest:"60 seg" },
+        { name:"Extensión de trícep sobre la cabeza en cable", url:"https://www.google.com/search?q=overhead+tricep+extension+cable+rope+form&tbm=isch", sets:"3 × 10–12", desc:"De espaldas a la polea alta, agarra la cuerda sobre la cabeza. Extiende los brazos hacia adelante.", tip:"Trabaja la cabeza larga del trícep. Los codos apuntan al frente durante todo el movimiento.", rest:"60 seg" }
+      ]}
+    ]},
+    E_EB1:{ title:"Espalda + Bícep — V1", focus:"Espalda · Bícep · ~50 min · Espalda completa primero, bícep al final", blocks:[
+      { label:"Calentamiento — 5 min", rest:null, exs:[
+        { name:"Retracción escapular", url:"https://www.google.com/search?q=scapular+retraction+exercise+form&tbm=isch", sets:"2 × 12", desc:"De pie, lleva los omóplatos hacia la columna y aguanta 2 seg. Activa la musculatura de la espalda.", tip:"Fundamental para activar correctamente la espalda antes de jalones y remos.", rest:null },
+        { name:"Jalón al pecho con peso ligero", url:"https://www.google.com/search?q=lat+pulldown+warmup+form&tbm=isch", sets:"2 × 15", desc:"Solo activación — peso muy ligero. Activa el patrón de jalón.", tip:"Enfoca en llevar los codos hacia abajo, no en jalar con los brazos.", rest:null }
+      ]},
+      { label:"Espalda — compuestos y jalón completo", rest:"90 seg en compuestos · 60 seg en aislamiento", exs:[
+        { name:"Jalón al pecho en máquina (lat pulldown)", url:"https://www.google.com/search?q=lat+pulldown+machine+correct+form&tbm=isch", sets:"4 × 8–10", desc:"Agarre prono, ligeramente más ancho que los hombros. Jala hacia el pecho llevando los codos hacia abajo y atrás.", tip:"No te balancees. El movimiento parte de los omóplatos. Pausa 1 seg abajo.", rest:"90 seg" },
+        { name:"Remo con barra inclinado", url:"https://www.google.com/search?q=barbell+bent+over+row+correct+form&tbm=isch", sets:"4 × 6–8", desc:"Torso inclinado a 45°, barra colgando. Jala la barra hacia el abdomen bajo. Codos hacia atrás.", tip:"Uno de los mejores ejercicios para masa en espalda. No uses el torso para impulsar. Anota el peso.", rest:"90 seg" },
+        { name:"Remo en máquina sentado", url:"https://www.google.com/search?q=seated+cable+row+machine+correct+form&tbm=isch", sets:"3 × 10–12", desc:"Espalda recta, agarra el triángulo o barra. Jala hacia el abdomen llevando los codos atrás.", tip:"No te inclines hacia atrás para impulsar. El movimiento es de los codos, no del torso.", rest:"60 seg" }
+      ]},
+      { label:"Bícep al final — fresco y con más carga", rest:"60 seg entre series", exs:[
+        { name:"Curl con barra Z de pie", url:"https://www.google.com/search?q=ez+bar+curl+standing+correct+form&tbm=isch", sets:"4 × 8–10", desc:"Agarre en las curvas internas de la barra Z. Codos fijos a los costados, sube controlado.", tip:"Sin balancear el torso. Baja lento 2 seg. Anota el peso.", rest:"60 seg" },
+        { name:"Curl inclinado con mancuernas", url:"https://www.google.com/search?q=incline+dumbbell+curl+form&tbm=isch", sets:"3 × 10–12", desc:"Sentado en banco inclinado a 45°, brazos colgando. Sube girando la muñeca hacia afuera.", tip:"El ángulo inclinado estira más el bícep y lo trabaja en un rango que el curl de pie no alcanza.", rest:"60 seg" }
+      ]}
+    ]},
+    E_EB2:{ title:"Espalda + Bícep — V2", focus:"Espalda · Bícep · ~50 min · Espalda completa primero, bícep al final", blocks:[
+      { label:"Calentamiento — 5 min", rest:null, exs:[
+        { name:"Retracción escapular", url:"https://www.google.com/search?q=scapular+retraction+exercise+form&tbm=isch", sets:"2 × 12", desc:"Lleva los omóplatos hacia la columna y aguanta 2 seg.", tip:"Activa la musculatura de la espalda antes de jalones.", rest:null },
+        { name:"Dominadas con peso corporal (o asistidas)", url:"https://www.google.com/search?q=pull+up+bodyweight+warmup+form&tbm=isch", sets:"1 × max", desc:"Las que puedas con buena forma. Si no puedes, usa la máquina asistida.", tip:"Solo activación — no llegues al fallo en el calentamiento.", rest:null }
+      ]},
+      { label:"Espalda — énfasis en dominadas y cable", rest:"90 seg en compuestos · 60 seg en aislamiento", exs:[
+        { name:"Dominadas con agarre prono", url:"https://www.google.com/search?q=pull+up+overhand+grip+correct+form&tbm=isch", sets:"4 × max (o asistidas)", desc:"Agarre prono, manos más anchas que los hombros. Lleva el pecho hacia la barra, codos hacia abajo.", tip:"Si no completas 6 reps con buena forma, usa asistencia. Calidad sobre cantidad.", rest:"90 seg" },
+        { name:"Remo en máquina sentado", url:"https://www.google.com/search?q=seated+cable+row+machine+correct+form&tbm=isch", sets:"4 × 8–10", desc:"Espalda recta, agarra el triángulo. Jala hacia el abdomen llevando los codos atrás.", tip:"No te inclines hacia atrás. El movimiento es de los codos, no del torso.", rest:"90 seg" },
+        { name:"Jalón agarre neutro (triángulo)", url:"https://www.google.com/search?q=lat+pulldown+neutral+grip+triangle+form&tbm=isch", sets:"3 × 10–12", desc:"Agarra el triángulo, jala hacia el pecho. Codos apuntan hacia abajo y atrás.", tip:"El agarre neutro es más natural para el hombro y activa bien el dorsal.", rest:"60 seg" },
+        { name:"Face pull en cable con cuerda", url:"https://www.google.com/search?q=face+pull+cable+rope+correct+form&tbm=isch", sets:"3 × 15", desc:"Polea a la altura de los ojos, agarra la cuerda. Jala hacia la cara separando las manos al final. Codos altos.", tip:"El ejercicio más importante para salud del hombro y postura en la bici. Nunca lo saltes.", rest:"60 seg" }
+      ]},
+      { label:"Bícep al final — fresco y con más carga", rest:"60 seg entre series", exs:[
+        { name:"Curl martillo con mancuernas de pie", url:"https://www.google.com/search?q=dumbbell+hammer+curl+standing+form&tbm=isch", sets:"4 × 10–12", desc:"Agarre neutro (pulgares arriba), codos fijos, sube sin girar la muñeca.", tip:"Trabaja bícep braquial y braquiorradial. Más completo que el curl normal solo.", rest:"60 seg" },
+        { name:"Curl concentrado con mancuerna", url:"https://www.google.com/search?q=concentration+curl+dumbbell+form&tbm=isch", sets:"3 × 10–12 c/lado", desc:"Sentado, codo apoyado en el muslo interno. Sube la mancuerna lentamente hacia el hombro.", tip:"El mejor ejercicio de aislamiento para el pico del bícep. Contrae fuerte arriba.", rest:"60 seg" }
+      ]}
+    ]},
+    E_HC1:{ title:"Hombro + Core — V1", focus:"Hombro 360° · Core · ~45 min · Compuestos primero", blocks:[
+      { label:"Calentamiento — 5 min", rest:null, exs:[
+        { name:"Rotación de manguito rotador con mancuerna ligera", url:"https://www.google.com/search?q=rotator+cuff+external+rotation+dumbbell+warmup&tbm=isch", sets:"2 × 15 c/lado", desc:"De pie, codo a 90°. Rota el brazo hacia afuera contra una resistencia leve.", tip:"El manguito rotador es la articulación más lesionable del gym. Nunca saltes este calentamiento.", rest:null },
+        { name:"Elevaciones laterales con peso muy ligero", url:"https://www.google.com/search?q=dumbbell+lateral+raise+warmup&tbm=isch", sets:"2 × 15", desc:"Muy poco peso — solo activar el deltoides lateral antes de cargar.", tip:"Solo activación.", rest:null }
+      ]},
+      { label:"Principal — Hombro completo", rest:"90 seg en compuestos · 60 seg en aislamiento", exs:[
+        { name:"Press militar con barra de pie", url:"https://www.google.com/search?q=barbell+overhead+press+standing+correct+form&tbm=isch", sets:"4 × 6–8", desc:"Barra frente al pecho a la altura de las clavículas, empuja hacia arriba hasta extender los codos. Core activado.", tip:"El ejercicio compuesto más importante del día. Anota el peso. No arquees la espalda baja.", rest:"90 seg" },
+        { name:"Elevaciones laterales con mancuernas", url:"https://www.google.com/search?q=dumbbell+lateral+raise+correct+form&tbm=isch", sets:"4 × 12–15", desc:"Codos levemente doblados, sube hasta la horizontal. Baja controlado 2 seg.", tip:"Peso ligero y forma perfecta. Inclina levemente los pulgares hacia abajo al subir.", rest:"60 seg" },
+        { name:"Pájaros con mancuernas (rear delt fly)", url:"https://www.google.com/search?q=rear+delt+fly+dumbbell+bent+over+form&tbm=isch", sets:"3 × 12–15", desc:"Inclinado hacia adelante a 45°, brazos cuelgan. Sube los codos hacia afuera como un pájaro.", tip:"Trabaja deltoides posterior — el más olvidado y el más importante para ciclistas y postura.", rest:"60 seg" },
+        { name:"Press Arnold con mancuernas", url:"https://www.google.com/search?q=arnold+press+dumbbell+seated+form&tbm=isch", sets:"3 × 10–12", desc:"Empieza con mancuernas frente al pecho (palmas hacia ti), rota hacia afuera al subir.", tip:"Trabaja las 3 cabezas del hombro en un solo movimiento.", rest:"60 seg" }
+      ]},
+      { label:"Core — 10 min", rest:null, exs:[
+        { name:"Plancha frontal", url:"https://www.google.com/search?q=plank+exercise+correct+form&tbm=isch", sets:"3 × 45 seg", desc:"Cuerpo recto, codos bajo los hombros, glúteos y abdomen activados.", tip:"Si 45 seg son fáciles, levanta una pierna o agrega toque de hombros.", rest:null },
+        { name:"Plancha lateral", url:"https://www.google.com/search?q=side+plank+exercise+form&tbm=isch", sets:"2 × 35 seg c/lado", desc:"Codo bajo el hombro, cadera elevada formando línea recta.", tip:"La cadera no debe caer.", rest:null },
+        { name:"Dead bug", url:"https://www.google.com/search?q=dead+bug+exercise+core+form&tbm=isch", sets:"3 × 10 c/lado", desc:"Boca arriba, brazos al techo, rodillas a 90°. Baja brazo y pierna opuestos sin despegar la espalda.", tip:"La espalda baja SIEMPRE pegada al suelo.", rest:null }
+      ]}
+    ]},
+    E_HC2:{ title:"Hombro + Core — V2", focus:"Hombro · Cable · Deltoides posterior · Core · ~45 min", blocks:[
+      { label:"Calentamiento — 5 min", rest:null, exs:[
+        { name:"Rotación de manguito rotador con mancuerna ligera", url:"https://www.google.com/search?q=rotator+cuff+external+rotation+dumbbell+warmup&tbm=isch", sets:"2 × 15 c/lado", desc:"Codo a 90°, rota el brazo hacia afuera. Activa el manguito rotador.", tip:"Siempre obligatorio. El hombro es la articulación más vulnerable del tren superior.", rest:null },
+        { name:"Elevaciones laterales con peso muy ligero", url:"https://www.google.com/search?q=dumbbell+lateral+raise+warmup&tbm=isch", sets:"2 × 15", desc:"Muy poco peso — solo activar el deltoides lateral.", tip:"Solo activación.", rest:null }
+      ]},
+      { label:"Principal — Hombro con cable", rest:"90 seg en compuestos · 60 seg en aislamiento", exs:[
+        { name:"Press de hombro con mancuernas sentado", url:"https://www.google.com/search?q=dumbbell+shoulder+press+seated+form&tbm=isch", sets:"4 × 8–10", desc:"Banco con respaldo a 90°. Mancuernas a la altura de las orejas, empuja sin arquear la espalda.", tip:"El respaldo elimina el torso del movimiento — más aislamiento del hombro. Anota el peso.", rest:"90 seg" },
+        { name:"Elevaciones laterales en cable (polea baja)", url:"https://www.google.com/search?q=cable+lateral+raise+form&tbm=isch", sets:"4 × 12–15", desc:"Polea baja al lado del cuerpo. Agarra el cable con la mano contraria y sube hasta la horizontal.", tip:"El cable mantiene tensión constante — más efectivo que la mancuerna en la parte baja del movimiento.", rest:"60 seg" },
+        { name:"Face pull en cable con cuerda", url:"https://www.google.com/search?q=face+pull+cable+rope+correct+form&tbm=isch", sets:"4 × 15", desc:"Polea a la altura de los ojos, agarra la cuerda. Jala hacia la cara separando las manos al final. Codos altos.", tip:"El ejercicio más importante para salud del hombro y postura en la bici. Nunca lo saltes.", rest:"60 seg" },
+        { name:"Elevaciones frontales en cable (polea baja)", url:"https://www.google.com/search?q=cable+front+raise+form&tbm=isch", sets:"3 × 12", desc:"De pie frente a la polea baja, sube el cable hasta la horizontal al frente con codos levemente doblados.", tip:"El cable da mejor tensión que la mancuerna en la parte alta del movimiento.", rest:"60 seg" }
+      ]},
+      { label:"Core — 10 min", rest:null, exs:[
+        { name:"Elevación de piernas en barra", url:"https://www.google.com/search?q=hanging+leg+raise+bar+form&tbm=isch", sets:"3 × 12", desc:"Colgado de la barra, sube las rodillas al pecho o las piernas extendidas hasta la horizontal.", tip:"Sin balancearte. Lento y controlado. Si no puedes, usa el soporte de codos.", rest:null },
+        { name:"Plancha con toque de hombro alterno", url:"https://www.google.com/search?q=plank+shoulder+tap+exercise+form&tbm=isch", sets:"3 × 20 total", desc:"En plancha alta, toca el hombro opuesto sin rotar las caderas.", tip:"Abre un poco los pies para más estabilidad.", rest:null },
+        { name:"Dead bug", url:"https://www.google.com/search?q=dead+bug+exercise+core+form&tbm=isch", sets:"3 × 10 c/lado", desc:"Boca arriba, brazos al techo, rodillas a 90°. Baja brazo y pierna opuestos sin despegar la espalda.", tip:"La espalda baja SIEMPRE pegada al suelo.", rest:null }
+      ]}
+    ]},
+    E_PI1:{ title:"Pierna — V1", focus:"Cuádriceps · Femorales · Glúteo · Pantorrilla · ~55 min", blocks:[
+      { label:"Calentamiento — 7 min", rest:null, exs:[
+        { name:"Sentadilla con peso corporal", url:"https://www.google.com/search?q=bodyweight+squat+warmup&tbm=isch", sets:"2 × 20", desc:"Lento y profundo, activando toda la cadena inferior.", tip:"Baja 3 seg, sube normal. Solo activación.", rest:null },
+        { name:"Sentadilla con barra (solo barra, sin discos)", url:"https://www.google.com/search?q=barbell+squat+warmup+empty+bar&tbm=isch", sets:"2 × 10", desc:"Solo la barra — activa el patrón y la movilidad antes de cargar.", tip:"Enfoca en la técnica perfecta antes de añadir peso.", rest:null }
+      ]},
+      { label:"Principal", rest:"2 min entre series de sentadilla · 90 seg en el resto", exs:[
+        { name:"Sentadilla con barra (back squat)", url:"https://www.google.com/search?q=barbell+back+squat+correct+form&tbm=isch", sets:"4 × 6–8", desc:"Barra en la parte alta o baja de los trapecios. Pies al ancho de hombros. Baja hasta que los muslos queden paralelos al suelo.", tip:"El rey de los ejercicios. Anota el peso siempre. Rodillas siguiendo la dirección de los dedos.", rest:"2 min" },
+        { name:"Prensa de pierna 45°", url:"https://www.google.com/search?q=leg+press+45+degree+correct+form&tbm=isch", sets:"3 × 8–10", desc:"Pies al ancho de hombros en la plataforma. Baja hasta 90° y empuja sin bloquear las rodillas al extender.", tip:"Pies más arriba = más glúteo. Pies más abajo = más cuádriceps.", rest:"90 seg" },
+        { name:"Curl femoral acostado en máquina", url:"https://www.google.com/search?q=lying+leg+curl+machine+correct+form&tbm=isch", sets:"4 × 10–12", desc:"Boca abajo en la máquina. Jala los talones hacia los glúteos de forma controlada.", tip:"No levantes las caderas al curlar. Baja lento 2 seg.", rest:"90 seg" },
+        { name:"Extensión de cuádriceps en máquina", url:"https://www.google.com/search?q=leg+extension+machine+correct+form&tbm=isch", sets:"3 × 12", desc:"Sentado en la máquina, extiende las piernas hasta la horizontal. Pausa 1 seg arriba.", tip:"No uses impulso. Sube controlado, pausa, baja lento 2 seg.", rest:"60 seg" }
+      ]},
+      { label:"Finisher — Pantorrilla", rest:null, exs:[
+        { name:"Elevación de pantorrillas en prensa", url:"https://www.google.com/search?q=calf+raise+leg+press+machine+form&tbm=isch", sets:"4 × 20", desc:"En la prensa, coloca solo la punta de los pies en la plataforma. Sube y baja con la pantorrilla.", tip:"Baja lo más posible para estirar la pantorrilla. Necesita mucho volumen para responder.", rest:null }
+      ]}
+    ]},
+    E_PI2:{ title:"Pierna — V2", focus:"Femorales · Glúteo · Cuádriceps · ~55 min", blocks:[
+      { label:"Calentamiento — 7 min", rest:null, exs:[
+        { name:"Hip hinge con peso corporal", url:"https://www.google.com/search?q=hip+hinge+bodyweight+form&tbm=isch", sets:"2 × 15", desc:"Empuja la cadera atrás con espalda plana. Activa femorales y cadena posterior.", tip:"Activa el patrón antes del RDL.", rest:null },
+        { name:"Glute bridge con peso corporal", url:"https://www.google.com/search?q=bodyweight+glute+bridge+form&tbm=isch", sets:"2 × 15", desc:"Boca arriba, empuja la cadera hacia el techo. Activa el glúteo.", tip:"Pausa 1 seg arriba apretando el glúteo.", rest:null }
+      ]},
+      { label:"Principal — énfasis femorales y glúteo", rest:"90 seg entre series", exs:[
+        { name:"RDL en máquina Smith", url:"https://www.google.com/search?q=smith+machine+romanian+deadlift+form&tbm=isch", sets:"4 × 8–10", desc:"Barra de la Smith frente al cuerpo, rodillas levemente dobladas y fijas. Baja empujando la cadera atrás.", tip:"La máquina Smith guía la barra y reduce el riesgo lumbar vs. la barra libre. Anota el peso.", rest:"90 seg" },
+        { name:"Hip thrust con barra en banco", url:"https://www.google.com/search?q=barbell+hip+thrust+bench+correct+form&tbm=isch", sets:"4 × 8–10", desc:"Espalda apoyada en el banco, barra en la cadera con almohadilla. Empuja fuerte hacia arriba, pausa 1 seg.", tip:"El mejor ejercicio para glúteo en todo el gym. Progresión de carga semana a semana. Anota el peso.", rest:"90 seg" },
+        { name:"Prensa de pierna 45° (pies altos)", url:"https://www.google.com/search?q=leg+press+high+feet+glute+form&tbm=isch", sets:"3 × 10–12", desc:"Pies en la parte alta de la plataforma. Baja profundo. Más activación de glúteo y femorales.", tip:"Rodillas que no colapsen hacia adentro.", rest:"90 seg" },
+        { name:"Zancada con mancuernas caminando", url:"https://www.google.com/search?q=dumbbell+walking+lunge+form&tbm=isch", sets:"3 × 10 c/lado", desc:"Mancuernas a los lados, da pasos largos hacia adelante alternando piernas.", tip:"Torso erguido, rodilla trasera cerca del suelo. Mejor que la zancada estática para glúteo.", rest:"60 seg" },
+        { name:"Curl femoral acostado en máquina", url:"https://www.google.com/search?q=lying+leg+curl+machine+correct+form&tbm=isch", sets:"3 × 10–12", desc:"Boca abajo, jala los talones hacia los glúteos controlado.", tip:"No levantes las caderas. Baja lento 2 seg para más estímulo en femorales.", rest:"60 seg" }
+      ]},
+      { label:"Finisher — Pantorrilla", rest:null, exs:[
+        { name:"Elevación de pantorrillas de pie con mancuernas", url:"https://www.google.com/search?q=standing+calf+raise+dumbbell+form&tbm=isch", sets:"4 × 20", desc:"De pie con mancuernas, sube en punta de pies lo más alto posible, baja lento controlado.", tip:"Baja despacio para trabajar el excéntrico.", rest:null }
+      ]}
+    ]}
+  }
+};
+
+let currentGym = null;
+let currentData = null;
+
+function selectGym(gym) {
+  currentGym = gym;
+  currentData = gym === 'mosset' ? MOSSET : EXTERNO;
+  document.getElementById('gym-select').style.display = 'none';
+  document.getElementById('home').style.display = 'block';
+  document.getElementById('home-title').textContent = gym === 'mosset' ? 'Gym Mosset' : 'Gym Externo';
+  document.getElementById('home-sub').textContent = gym === 'mosset' ? 'Mancuernas · Peso corporal · 30–40 min' : 'Barra · Máquinas · Cable · 45–55 min';
+  renderHome();
+}
+
+function switchGym() {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('detail').style.display = 'none';
+  document.getElementById('gym-select').style.display = 'flex';
+  window.scrollTo(0,0);
+}
+
+function iconSVG(t) {
+  if(t==='push') return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--push)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+  if(t==='pull') return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--pull)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>`;
+  if(t==='legs') return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--legs)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>`;
+  return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--core)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>`;
+}
+function iconBg(t) {
+  return t==='push'?'var(--push-bg)':t==='pull'?'var(--pull-bg)':t==='legs'?'var(--legs-bg)':'var(--core-bg)';
+}
+
+function renderHome() {
+  let html = '';
+  currentData.sections.forEach(sec => {
+    html += `<div class="section-label">${sec.label}</div><div class="cards-list">`;
+    sec.cards.forEach(c => {
+      const tags = c.tags.map(t=>`<span class="mtag tag-${t[0]}">${t[1]}</span>`).join('');
+      const badge = c.badge ? `<span class="var-badge">${c.badge}</span>` : '';
+      html += `<div class="routine-card" onclick="openDetail('${c.id}')">
+        <div class="card-top">
+          <div class="card-icon" style="background:${iconBg(c.icon)};">${iconSVG(c.icon)}</div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="card-dur">${c.dur}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+        <div class="card-title">${c.title}${badge}</div>
+        <div class="card-sub">${c.sub}</div>
+        <div class="muscle-tags">${tags}</div>
+        <div class="when-box"><strong>Ideal cuando:</strong> ${c.when}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById('home-content').innerHTML = html;
+}
+
 function openDetail(key) {
-  const r = R[key];
+  const r = currentData.routines[key];
   document.getElementById('detail-title').textContent = r.title;
   document.getElementById('detail-focus').textContent = r.focus;
   let html = '';
   r.blocks.forEach(b => {
     html += `<div class="block-label">${b.label}</div>`;
+    if(b.rest) html += `<div class="rest-note">⏱ Descanso: ${b.rest}</div>`;
     b.exs.forEach(ex => {
       html += `<div class="ex-item"><div class="ex-top"><div class="ex-left">
         <a class="ex-link" href="${ex.url}" target="_blank">${ex.name} ${LINK_ICON}</a>
         <div class="ex-desc">${ex.desc}</div>
         <div class="ex-tip">${ex.tip}</div>
+        ${ex.rest ? `<div class="ex-rest">⏱ ${ex.rest}</div>` : ''}
       </div><div class="ex-sets">${ex.sets}</div></div></div>`;
     });
   });
   document.getElementById('detail-content').innerHTML = html;
   document.getElementById('home').style.display = 'none';
   document.getElementById('detail').style.display = 'block';
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
 }
 
 function goHome() {
   document.getElementById('detail').style.display = 'none';
   document.getElementById('home').style.display = 'block';
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
 }
 
-// Swipe para volver
-let touchStartX = 0;
-let touchStartY = 0;
-
-document.addEventListener('touchstart', e => {
-  touchStartX = e.touches[0].clientX;
-  touchStartY = e.touches[0].clientY;
-}, { passive: true });
-
+let touchStartX = 0, touchStartY = 0;
+document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }, { passive:true });
 document.addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - touchStartX;
   const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
-  const detailVisible = document.getElementById('detail').style.display === 'block';
-  // Swipe derecha: mínimo 60px horizontal, menos de 60px vertical, y detalle abierto
-  if (detailVisible && dx > 60 && dy < 60) {
-    goHome();
-  }
-}, { passive: true });
+  if(document.getElementById('detail').style.display === 'block' && dx > 60 && dy < 60) goHome();
+}, { passive:true });
 </script>
 </body>
 </html>
