@@ -84,6 +84,14 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
 .ex-desc { font-size: 12px; color: var(--text2); margin-top: 6px; line-height: 1.55; }
 .ex-tip { font-size: 11px; color: var(--text3); margin-top: 7px; line-height: 1.5; padding-left: 10px; border-left: 1.5px solid var(--border2); }
 .ex-rest { font-size: 11px; color: var(--text3); margin-top: 5px; font-family: 'DM Mono', monospace; }
+.ex-weight { margin-top: 10px; padding-top: 10px; border-top: 0.5px solid var(--border); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.weight-input { width: 72px; background: var(--bg3); border: 0.5px solid var(--border2); border-radius: var(--radius-sm); color: var(--text); font-family: 'DM Mono', monospace; font-size: 13px; padding: 7px 8px; -webkit-appearance: none; }
+.weight-input:focus { outline: none; border-color: var(--text3); }
+.weight-btn { background: var(--bg3); border: 0.5px solid var(--border2); border-radius: var(--radius-sm); color: var(--text); font-size: 12px; font-family: 'DM Sans', sans-serif; padding: 7px 12px; cursor: pointer; }
+.weight-btn:active { background: var(--border2); }
+.weight-history { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text3); flex-basis: 100%; margin-top: 2px; }
+.weight-history .wtrend-up { color: var(--pull); }
+.weight-history .wtrend-down { color: var(--core); }
 </style>
 </head>
 <body>
@@ -160,6 +168,9 @@ const MOSSET = {
       { id:"FA", icon:"core", title:"Full Body — Opción A", badge:null, sub:"Push + Pierna", tags:[["push","Pecho"],["push","Hombro"],["legs","Cuádriceps"],["legs","Glúteo"],["push","Trícep"]], dur:"~35 min", when:"Ayer hiciste espalda o pull. Evita si ayer hiciste hombro o pecho." },
       { id:"FB", icon:"core", title:"Full Body — Opción B", badge:null, sub:"Pull + Pierna", tags:[["pull","Espalda"],["pull","Bícep"],["legs","Femorales"],["legs","Glúteo"],["core","Core"]], dur:"~35 min", when:"Ayer hiciste pecho o hombro. Perfecta el día después de bici larga." },
       { id:"FC", icon:"core", title:"Full Body — Opción C", badge:null, sub:"Circuito completo · 4 rondas", tags:[["push","Pecho"],["pull","Espalda"],["legs","Pierna"],["core","Core"]], dur:"~30 min", when:"Solo tienes una sesión en la semana o llevas más de 3 días sin entrenar." }
+    ]},
+    { label:"Calistenia — Ocasional, foco en barritas", cards:[
+      { id:"CAL", icon:"pull", title:"Calistenia — Barritas", badge:null, sub:"Dominadas asistidas con banda · Remo invertido · Empuje", tags:[["pull","Espalda"],["pull","Bícep"],["push","Pecho"],["core","Core"]], dur:"~35 min", when:"Úsala de vez en cuando, no reemplaza tu rutina normal de Mosset. Necesitas barra de dominadas y 1–2 bandas elásticas de resistencia." }
     ]}
   ],
   routines: {
@@ -303,6 +314,27 @@ const MOSSET = {
         { name:"Press de hombro con mancuernas", url:"https://www.google.com/search?q=dumbbell+shoulder+press+standing+form&tbm=isch", sets:"× 12", desc:"Empuja hacia arriba sin arquear la espalda baja.", tip:"Exhala al subir, inhala al bajar.", rest:null },
         { name:"Glute bridge con mancuerna", url:"https://www.google.com/search?q=dumbbell+glute+bridge+form&tbm=isch", sets:"× 15", desc:"Cadera al techo, pausa 1 seg arriba, glúteo apretado.", tip:"No des rebote — baja controlado.", rest:null },
         { name:"Plancha + toque de hombro alterno", url:"https://www.google.com/search?q=plank+shoulder+tap+exercise+form&tbm=isch", sets:"× 20 total", desc:"En plancha alta, toca el hombro opuesto sin rotar las caderas.", tip:"Abre un poco los pies para más estabilidad.", rest:null }
+      ]}
+    ]},
+    CAL:{ title:"Calistenia — Barritas", focus:"Tracción (dominadas) · Empuje · Core · ~35 min · Nivel principiante", blocks:[
+      { label:"Antes de empezar — cómo usar la banda", rest:null, exs:[
+        { name:"Banda de asistencia para dominadas", url:"https://www.google.com/search?q=band+assisted+pull+up+how+to+setup", sets:"—", desc:"Ata la banda elástica alrededor de la barra, pasa una rodilla o el pie por el otro extremo. La banda te empuja hacia arriba en el punto más difícil del movimiento.", tip:"Entre más gruesa/fuerte la banda, más asistencia (más fácil). Con el tiempo usa una banda más delgada hasta hacer la dominada sin banda. Un set de 2–3 bandas loop de distinta resistencia te alcanza para toda la progresión.", rest:null }
+      ]},
+      { label:"Calentamiento — 5 min", rest:null, exs:[
+        { name:"Dead hang (colgarse de la barra)", url:"https://www.google.com/search?q=dead+hang+pull+up+bar+form&tbm=isch", sets:"2 × 15–20 seg", desc:"Cuélgate de la barra con los brazos extendidos, hombros activos (no relajados del todo).", tip:"Excelente para fuerza de agarre y para descomprimir la espalda. Es normal que al inicio duren poco.", rest:null },
+        { name:"Retracción escapular en la barra", url:"https://www.google.com/search?q=scapular+pull+up+bar+form&tbm=isch", sets:"2 × 8", desc:"Colgado de la barra, sin doblar los codos, sube y baja solo los hombros (como encoger y soltar).", tip:"Enseña al cuerpo a iniciar el jalón desde la espalda, no desde el brazo.", rest:null }
+      ]},
+      { label:"Principal — Dominadas, el foco del día", rest:"90 seg entre series", exs:[
+        { name:"Dominadas asistidas con banda elástica", url:"https://www.google.com/search?q=band+assisted+pull+up+form&tbm=isch", sets:"4 × 5–8", desc:"Con la banda montada en la barra, agarre prono al ancho de hombros, sube el pecho hacia la barra y baja controlado (3 seg).", tip:"El ejercicio principal de esta rutina. Anota cuántas reps haces y con qué banda — así ves tu progreso real cada vez que la repitas.", rest:"90 seg" },
+        { name:"Remo invertido (Australian pull-up)", url:"https://www.google.com/search?q=inverted+row+beginner+form&tbm=isch", sets:"3 × 8–12", desc:"Bajo una barra baja o mesa resistente, cuerpo recto y en ángulo, jala el pecho hacia arriba.", tip:"Si no tienes barra baja, apóyate en el borde de una mesa firme. Entre más horizontal el cuerpo, más difícil.", rest:"90 seg" }
+      ]},
+      { label:"Empuje complementario", rest:"60–90 seg entre series", exs:[
+        { name:"Push-up inclinado (manos en banco o step)", url:"https://www.google.com/search?q=incline+push+up+bench+form&tbm=isch", sets:"3 × 10–12", desc:"Manos apoyadas en un banco, silla o escalón, cuerpo recto de la cabeza a los talones.", tip:"Cuanto más bajo el apoyo, más difícil. Baja la altura con el tiempo según puedas.", rest:"90 seg" },
+        { name:"Fondos en silla (bench dips)", url:"https://www.google.com/search?q=bench+dips+tricep+beginner+form&tbm=isch", sets:"3 × 8–10", desc:"Manos en el borde de una silla o banco, piernas extendidas al frente. Baja doblando los codos a 90° y sube.", tip:"Entre más lejos los pies de la silla, más difícil. Empieza con las rodillas dobladas.", rest:"60 seg" }
+      ]},
+      { label:"Core — 4 min", rest:null, exs:[
+        { name:"Plancha frontal", url:"https://www.google.com/search?q=plank+exercise+correct+form&tbm=isch", sets:"3 × 25–30 seg", desc:"Cuerpo recto, codos bajo los hombros, glúteos y abdomen activados.", tip:"Prioriza la forma sobre el tiempo.", rest:null },
+        { name:"Superman", url:"https://www.google.com/search?q=superman+hold+exercise+form&tbm=isch", sets:"2 × 10", desc:"Boca abajo, levanta simultáneamente brazos y piernas del suelo y aguanta 2 seg.", tip:"Buen contrapeso para tanto trabajo de tracción y empuje.", rest:null }
       ]}
     ]}
   }
@@ -458,16 +490,22 @@ const EXTERNO = {
   }
 };
 
+
 let currentGym = null;
 let currentData = null;
 
+const GYM_META = {
+  mosset: { title:'Gym Mosset', sub:'Mancuernas · Peso corporal · 30–40 min', data:() => MOSSET },
+  externo: { title:'Gym Externo', sub:'Barra · Máquinas · Cable · 45–55 min', data:() => EXTERNO }
+};
+
 function selectGym(gym) {
   currentGym = gym;
-  currentData = gym === 'mosset' ? MOSSET : EXTERNO;
+  currentData = GYM_META[gym].data();
   document.getElementById('gym-select').style.display = 'none';
   document.getElementById('home').style.display = 'block';
-  document.getElementById('home-title').textContent = gym === 'mosset' ? 'Gym Mosset' : 'Gym Externo';
-  document.getElementById('home-sub').textContent = gym === 'mosset' ? 'Mancuernas · Peso corporal · 30–40 min' : 'Barra · Máquinas · Cable · 45–55 min';
+  document.getElementById('home-title').textContent = GYM_META[gym].title;
+  document.getElementById('home-sub').textContent = GYM_META[gym].sub;
   renderHome();
 }
 
@@ -519,15 +557,18 @@ function openDetail(key) {
   document.getElementById('detail-title').textContent = r.title;
   document.getElementById('detail-focus').textContent = r.focus;
   let html = '';
-  r.blocks.forEach(b => {
+  r.blocks.forEach((b, bi) => {
     html += `<div class="block-label">${b.label}</div>`;
     if(b.rest) html += `<div class="rest-note">⏱ Descanso: ${b.rest}</div>`;
-    b.exs.forEach(ex => {
+    b.exs.forEach((ex, ei) => {
+      const trackable = ex.sets !== '—';
+      const exId = `${currentGym}_${key}_${bi}_${ei}`;
       html += `<div class="ex-item"><div class="ex-top"><div class="ex-left">
         <a class="ex-link" href="${ex.url}" target="_blank">${ex.name} ${LINK_ICON}</a>
         <div class="ex-desc">${ex.desc}</div>
         <div class="ex-tip">${ex.tip}</div>
         ${ex.rest ? `<div class="ex-rest">⏱ ${ex.rest}</div>` : ''}
+        ${trackable ? weightUI(exId) : ''}
       </div><div class="ex-sets">${ex.sets}</div></div></div>`;
     });
   });
@@ -535,6 +576,54 @@ function openDetail(key) {
   document.getElementById('home').style.display = 'none';
   document.getElementById('detail').style.display = 'block';
   window.scrollTo(0,0);
+  document.querySelectorAll('.ex-item').forEach((_, i) => {});
+  document.querySelectorAll('[data-wid]').forEach(el => renderWeightHistory(el.getAttribute('data-wid')));
+}
+
+// ─── PESO — TRACKING ────────────────────────────────────────────
+function getWeightLog() {
+  try { return JSON.parse(localStorage.getItem('pesos') || '{}'); }
+  catch(e) { return {}; }
+}
+function setWeightLog(log) {
+  try { localStorage.setItem('pesos', JSON.stringify(log)); } catch(e) {}
+}
+function weightUI(exId) {
+  return `<div class="ex-weight">
+    <input class="weight-input" type="number" inputmode="decimal" step="0.5" min="0" placeholder="kg" id="in-${exId}">
+    <button class="weight-btn" onclick="saveWeight('${exId}')">Guardar peso</button>
+    <div class="weight-history" data-wid="${exId}" id="wh-${exId}"></div>
+  </div>`;
+}
+function saveWeight(exId) {
+  const input = document.getElementById(`in-${exId}`);
+  const val = parseFloat(input.value);
+  if(isNaN(val) || val < 0) return;
+  const log = getWeightLog();
+  if(!log[exId]) log[exId] = [];
+  const today = new Date().toISOString().slice(0,10);
+  const last = log[exId][log[exId].length - 1];
+  if(last && last.date === today) { last.weight = val; }
+  else { log[exId].push({ date: today, weight: val }); }
+  setWeightLog(log);
+  input.value = '';
+  renderWeightHistory(exId);
+}
+function renderWeightHistory(exId) {
+  const el = document.getElementById(`wh-${exId}`);
+  if(!el) return;
+  const log = getWeightLog();
+  const entries = log[exId] || [];
+  if(entries.length === 0) { el.textContent = 'Sin registros todavía'; return; }
+  const last3 = entries.slice(-3);
+  const parts = last3.map((e, i) => {
+    if(i === 0) return `${e.weight}kg`;
+    const prev = last3[i-1].weight;
+    const cls = e.weight > prev ? 'wtrend-up' : (e.weight < prev ? 'wtrend-down' : '');
+    return `<span class="${cls}">→ ${e.weight}kg</span>`;
+  });
+  const lastDate = entries[entries.length - 1].date;
+  el.innerHTML = `Últimos: ${parts.join(' ')} · ${lastDate}`;
 }
 
 function goHome() {
